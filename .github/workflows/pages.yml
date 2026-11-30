@@ -23,7 +23,7 @@ jobs:
         env:
           Y2K_UI_DIR: .y2k-ui
       - run: mkdir _site && cp -R site/. _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
