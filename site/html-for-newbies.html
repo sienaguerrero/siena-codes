@@ -141,7 +141,7 @@
       <section class="y2k-box lesson" id="ticker" aria-labelledby="l7">
         <h2 class="y2k-bar" id="l7">7. Scrolling ticker</h2>
         <p>Old sites used the <code>&lt;marquee&gt;</code> tag. It still works in most browsers, but the HTML standard lists it as obsolete, so the What's New bar uses a CSS animation instead. The list starts just past the right edge, slides all the way out on the left, and starts over. Hover pauses it, and so does the little button on the end for anyone without a mouse.</p>
-        <div class="demo"><div class="y2k-ticker demo-ticker" role="marquee" aria-label="Demo ticker"><span class="y2k-ticker-label">News</span><div class="y2k-ticker-track"><ul class="y2k-ticker-items"><li>you are reading a tutorial</li><li>pause me by hovering</li></ul></div><button type="button" class="y2k-ticker-pause" aria-pressed="false" aria-label="Pause the ticker">&#8214;</button></div></div>
+        <div class="demo"><div class="y2k-marquee demo-ticker" role="marquee" aria-label="Demo ticker"><span class="y2k-marquee-label">News</span><div class="y2k-marquee-track"><ul class="y2k-marquee-items"><li>you are reading a tutorial</li><li>pause me by hovering</li></ul></div><button type="button" class="y2k-marquee-pause" aria-pressed="false" aria-label="Pause the marquee">&#8214;</button></div></div>
 <pre><code>.ticker-items {
   display: flex;
   animation: scroll 38s linear infinite;
