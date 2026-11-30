@@ -9,10 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: y2k
         run: echo "tag=$(cut -d' ' -f1 y2k-ui.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: sienaguerrero/y2k-ui
           ref: refs/tags/${{ steps.y2k.outputs.tag }}
