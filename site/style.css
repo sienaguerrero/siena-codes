@@ -225,12 +225,22 @@ kbd {
 }
 @media (max-width: 560px) {
   .layout { grid-template-columns: 1fr; }
+  .layout:not(.learn) { grid-template-columns: minmax(0, 1fr); }
+  .layout:not(.learn) > .col { display: contents; }
+  #webmaster { order: -4; }
+  .col > :has(#channels) { order: -3; }
+  #directory { order: -2; }
+  .right > * { order: -1; }
+  .webmaster img { height: 96px; object-fit: cover; object-position: top; }
+  .channels { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .channels button { width: auto; padding: 6px 8px 6px 18px; }
+  .channels button::before { left: 6px; }
   .site { grid-template-columns: 1fr; gap: 6px; }
   .visit { justify-self: start; }
 }
 
 .cursor-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
-@media (hover: none) { .cursor-box { display: none; } }
+@media (hover: none), (pointer: coarse) { .cursor-box { display: none; } }
 
 .trail {
   position: fixed;
