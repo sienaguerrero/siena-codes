@@ -259,3 +259,43 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .trail { display: none; }
 }
+
+.steps { margin: 0 10px 10px; padding-left: 26px; }
+.steps li { padding: 2px 0; }
+.steps code { background: var(--foam); padding: 0 3px; }
+.steps.live li { cursor: pointer; }
+.steps li.on { background: var(--butter); }
+.step-ctl { display: grid; gap: 8px; flex: 1 1 200px; }
+.step-status { font: 12px var(--y2k-font-mono); }
+
+.anatomy-pic { display: block; flex: none; max-width: 100%; height: auto; }
+.anatomy-pic > :not(g) { cursor: pointer; }
+.anatomy-pic .dim { opacity: .25; }
+.readout {
+  flex: 1 1 220px;
+  min-width: 0;
+  align-self: stretch;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1px solid var(--silver-lo);
+}
+.readout h3 { margin: 0 0 4px; font: bold 14px var(--y2k-font-mono); }
+.readout p { margin: 0 0 6px; }
+.readout dl { margin: 0; }
+.readout dt { font: 12px var(--y2k-font-mono); overflow-wrap: anywhere; }
+.readout dd { margin: 0 0 6px; }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: middle; border: 1px solid #000; }
+.lesson pre .src-line {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  min-width: 100%;
+  padding: 0 4px;
+  white-space: pre;
+  cursor: pointer;
+}
+.src-line .attr { color: var(--butter); }
+.src-line .val { color: #fff; }
+.src-line:hover, .src-line.on { background: #2c4a1c; }
+.lesson pre .src-line:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.src-end { display: block; padding: 0 4px; }

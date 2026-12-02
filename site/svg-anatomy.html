@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG Anatomy · siena.codes</title>
+<meta name="description" content="The siena.codes tab icon is a 225-character text file. Here is what every piece of it does.">
+<meta property="og:title" content="SVG Anatomy · siena.codes">
+<meta property="og:description" content="The siena.codes tab icon is a 225-character text file. Here is what every piece of it does.">
+<meta property="og:url" content="https://siena.codes/svg-anatomy.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siena.codes/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The siena.codes wordmark on a starry blue sky, with the tagline: your portal to the siena.codes web">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://siena.codes/svg-anatomy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="y2k.css">
+<link rel="stylesheet" href="style.css">
+<script src="y2k.js" defer></script>
+<script src="svg-anatomy.js" defer></script>
+</head>
+<body class="y2k-sky">
+<a class="y2k-skip" href="#lessons">Skip to the lessons</a>
+
+<div class="page">
+  <header class="y2k-masthead">
+    <div class="y2k-logo-row">
+      <p class="y2k-wordmark"><a href="/"><span class="y2k-spark" aria-hidden="true"></span>siena<span class="y2k-wordmark-dot">.</span>codes<span class="y2k-spark y2k-spark-2" aria-hidden="true"></span></a></p>
+      <p class="y2k-tagline">your portal to the <b>siena.codes</b> web</p>
+    </div>
+
+    <nav class="y2k-tabs" aria-label="Portal">
+      <a href="/" class="y2k-tab">Portal</a>
+      <a href="html-for-newbies.html" class="y2k-tab">HTML for Newbies</a>
+      <a href="svg-anatomy.html" class="y2k-tab" aria-current="page">SVG Anatomy</a>
+      <a href="https://sienaguerrero.com" class="y2k-tab">sienaguerrero.com</a>
+    </nav>
+  </header>
+
+  <div class="layout learn">
+    <aside class="col left">
+      <section class="y2k-box" aria-labelledby="toc-h">
+        <h2 class="y2k-bar" id="toc-h">Parts</h2>
+        <ol class="toc">
+          <li><a href="#whole">The whole file</a></li>
+          <li><a href="#wrapper">The wrapper</a></li>
+          <li><a href="#grid">The grid</a></li>
+          <li><a href="#shapes">Shapes</a></li>
+          <li><a href="#path">The path</a></li>
+          <li><a href="#paint">Paint order</a></li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="col mid" id="lessons">
+      <section class="y2k-box intro" aria-labelledby="intro-h">
+        <h1 class="y2k-bar" id="intro-h">SVG Anatomy</h1>
+        <p>Look at this page's browser tab. The little star is <code>favicon.svg</code>, and it isn't a photo of a star. It's 225 characters of text telling the browser what to draw. This page takes that file apart, one piece at a time.</p>
+      </section>
+
+      <section class="y2k-box lesson" id="whole" aria-labelledby="p1">
+        <h2 class="y2k-bar" id="p1">1. The whole file</h2>
+        <p>Here is the picture, and under it every character of the file. The real file is one long line. I added line breaks so it's easier to read, and the browser doesn't care either way.</p>
+        <div class="demo" id="whole-demo"><img src="favicon.svg" width="160" height="160" alt="A pale yellow four-point star with a white dot in its center, on a dark teal rounded square"></div>
+<pre id="whole-source"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
+  &lt;rect width="32" height="32" rx="6" fill="#05506e"/&gt;
+  &lt;path d="M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff0aa"/&gt;
+  &lt;circle cx="16" cy="16" r="2.5" fill="#fff"/&gt;
+&lt;/svg&gt;</code></pre>
+        <p class="small">SVG stands for Scalable Vector Graphics. "Vector" means the file stores shapes, not colored dots.</p>
+      </section>
+
+      <section class="y2k-box lesson" id="wrapper" aria-labelledby="p2">
+        <h2 class="y2k-bar" id="p2">2. The wrapper</h2>
+        <p>Everything sits inside one <code>&lt;svg&gt;</code> tag, the same way a web page sits inside <code>&lt;html&gt;</code>. Tags with a partner wrap things, like <code>&lt;svg&gt;</code> and <code>&lt;/svg&gt;</code>. Tags that end in <code>/&gt;</code> stand alone.</p>
+<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" ...&gt;
+  ...
+&lt;/svg&gt;</code></pre>
+        <p><code>xmlns</code> looks like a link, but nothing gets downloaded. It's a name tag that says "these tags are SVG tags." A file on its own needs it, or the browser shows nothing. SVG pasted straight into an HTML page can leave it off.</p>
+      </section>
+
+      <section class="y2k-box lesson" id="grid" aria-labelledby="p3">
+        <h2 class="y2k-bar" id="p3">3. The grid</h2>
+        <p><code>viewBox</code> lays out graph paper for the drawing. The four numbers are where the paper starts (left, then top) and how big it is (width, then height). This one starts at 0, 0 and is 32 squares each way. Down is the positive direction, so 0, 0 is the top left corner.</p>
+<pre><code>viewBox="0 0 32 32"</code></pre>
+        <p>Those 32 squares aren't pixels. The browser stretches the paper to fit whatever space it's given, which is why the same file stays sharp at every size.</p>
+        <div class="demo" id="grid-demo">
+          <img src="favicon.svg" width="16" height="16" alt="The star icon at 16 pixels">
+          <img src="favicon.svg" width="32" height="32" alt="The star icon at 32 pixels">
+          <img src="favicon.svg" width="64" height="64" alt="The star icon at 64 pixels">
+          <img src="favicon.svg" width="128" height="128" alt="The star icon at 128 pixels, still sharp">
+        </div>
+      </section>
+
+      <section class="y2k-box lesson" id="shapes" aria-labelledby="p4">
+        <h2 class="y2k-bar" id="p4">4. Shapes</h2>
+        <p>Simple shapes get their own tags, and their attributes are measurements on the graph paper. The background is a rectangle as big as the whole paper. <code>rx</code> rounds its corners with a radius of 6 squares. It has no <code>x</code> or <code>y</code>, so it starts at 0, 0.</p>
+<pre><code>&lt;rect width="32" height="32" rx="6" fill="#05506e"/&gt;</code></pre>
+        <p>The dot is a circle. <code>cx</code> and <code>cy</code> put its center at 16, 16, the middle of the paper. <code>r</code> is its radius. Half squares are fine.</p>
+<pre><code>&lt;circle cx="16" cy="16" r="2.5" fill="#fff"/&gt;</code></pre>
+      </section>
+
+      <section class="y2k-box lesson" id="path" aria-labelledby="p5">
+        <h2 class="y2k-bar" id="p5">5. The path</h2>
+        <p>There's no star tag, so the star is a <code>&lt;path&gt;</code>. Its <code>d</code> attribute is a list of pen instructions. A letter says what to do, and the numbers after it say where.</p>
+<pre><code>d="M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"</code></pre>
+        <ol class="steps" id="path-steps">
+          <li><code>M16 4</code> Move the pen to 16, 4, the top point. Nothing is drawn yet.</li>
+          <li><code>l3 9</code> Draw a line 3 right and 9 down.</li>
+          <li><code>9 3</code> Another line, 9 right and 3 down. The <code>l</code> is still in charge until a new letter shows up.</li>
+          <li><code>-9 3</code> 9 left and 3 down. A minus sign starts a new number, so no space is needed.</li>
+          <li><code>-3 9</code> 3 left and 9 down, to the bottom point.</li>
+          <li><code>-3-9</code> 3 left and 9 up.</li>
+          <li><code>-9-3</code> 9 left and 3 up, to the left point.</li>
+          <li><code>9-3</code> 9 right and 3 up.</li>
+          <li><code>z</code> Close the shape with a line back to the start.</li>
+        </ol>
+        <p class="small">Capital letters mean an exact spot on the paper. Lowercase letters mean "from where the pen is now."</p>
+      </section>
+
+      <section class="y2k-box lesson" id="paint" aria-labelledby="p6">
+        <h2 class="y2k-bar" id="p6">6. Paint order</h2>
+        <p><code>fill</code> is the color poured inside a shape. Leave it off and you get black.</p>
+        <p>There are no layers to arrange. The browser paints each line of the file in order, so whatever comes later lands on top. The rectangle is first, which makes it the background. Move it to the end and it covers the star and the dot. Try it.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p class="small center">Back to the <a href="/">siena.codes portal</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
