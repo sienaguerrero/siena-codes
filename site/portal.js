@@ -222,8 +222,8 @@ const SPRITES = {
     trail: "♥",
   },
 };
-const PIXEL = { o: "#05506e", y: "#fff0aa", w: "#ffffff", c: "#22bfd8" };
-const TRAIL_COLORS = ["#22bfd8", "#fff0aa", "#0a86a8"];
+const PIXEL = { o: "#05506e", y: "#fff0aa", w: "#ffffff", c: "#5fd8ee" };
+const TRAIL_COLORS = ["#5fd8ee", "#fff0aa", "#0a86a8"];
 let cursorMode = "plain";
 let lastTrail = { t: 0, x: 0, y: 0 };
 
