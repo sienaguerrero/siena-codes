@@ -11,6 +11,10 @@ module Guestbook
     MAX_BYTES = 2048
     JSON_TYPE = %r{\Aapplication/json\b}i
     LOOPBACK = %w[127.0.0.1 ::1].freeze
+    FULL = {
+      day_full: "The guestbook is full for today. Try again tomorrow.",
+      full: "The guestbook is full for now."
+    }.freeze
     ABOUT = "The siena.codes guestbook. It takes entries and never shows them.\n"
 
     class App < Roda
@@ -52,16 +56,16 @@ module Guestbook
       def save(deps, entry)
         ip = client_ip
         refuse(429, "Too many entries from here today. Try again tomorrow.") unless deps[:addresses].reserve(ip)
-        saved = begin
+        result = begin
           deps[:entries].add(entry)
         rescue StandardError
           deps[:addresses].release(ip)
           raise
         end
-        return if saved
+        return if result == :saved
 
         deps[:addresses].release(ip)
-        refuse(429, "The guestbook is full for today. Try again tomorrow.")
+        refuse(429, FULL.fetch(result))
       end
 
       def parsed_body

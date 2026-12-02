@@ -199,8 +199,9 @@ end
 full = server.call(max_rows: 1, per_address: 5)
 call.call(full, "POST", "/entries", good, JSON_HEADERS)
 now += 3 * 24 * 60 * 60
-status, = call.call(full, "POST", "/entries", good, JSON_HEADERS)
-check.call(status == 429, "an entry past the row cap answered #{status}, expected 429")
+status, _, body = call.call(full, "POST", "/entries", good, JSON_HEADERS)
+check.call(status == 429 && body.include?("full for now") && !body.include?("tomorrow"),
+           "an entry past the row cap answered #{status} #{body}, expected 429 without a promise of tomorrow")
 now = Time.utc(2026, 11, 23, 12)
 
 check.call(Guestbook::Server.db_path({ "GUESTBOOK_DB" => "/x/y.sqlite3" }) == "/x/y.sqlite3", "GUESTBOOK_DB does not set the database path")

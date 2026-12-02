@@ -52,12 +52,12 @@ module Guestbook
     def add(entry)
       @mutex.synchronize do
         now = @clock.call.to_i
-        next false if count >= @max_rows
-        next false if @db.get_first_value("SELECT COUNT(*) FROM entries WHERE created_at > ?", [now - DAY]) >= @per_day
+        next :full if count >= @max_rows
+        next :day_full if @db.get_first_value("SELECT COUNT(*) FROM entries WHERE created_at > ?", [now - DAY]) >= @per_day
 
         @db.execute("INSERT INTO entries (name, from_place, text, created_at) VALUES (?, ?, ?, ?)",
                     [entry["name"], entry["from"], entry["text"], now])
-        true
+        :saved
       end
     end
 
