@@ -166,14 +166,17 @@ function tickClock() {
   $("#date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
-function countVisit() {
-  let n = 1;
+const COUNTER_URL = location.hostname === "localhost" ? "http://localhost:9298" : "https://counter.siena.codes";
+
+async function countVisit() {
   try {
-    n = Number(localStorage.getItem("visits") || 0) + 1;
-    localStorage.setItem("visits", String(n));
+    const response = await fetch(`${COUNTER_URL}/hits`, { method: "POST" });
+    if (!response.ok) return;
+    const counts = await response.json();
+    for (const key of ["today", "total", "viewing"]) {
+      if (Number.isInteger(counts[key])) $(`#hits-${key}`).textContent = String(counts[key]);
+    }
   } catch {}
-  $("#counter").textContent = String(n).padStart(6, "0");
-  $("#counter").setAttribute("aria-label", `${n} visits from you`);
 }
 
 const SPRITES = {

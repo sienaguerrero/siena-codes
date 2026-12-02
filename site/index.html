@@ -89,12 +89,6 @@
         <p class="small center" id="date"></p>
       </section>
 
-      <section class="y2k-box" aria-labelledby="visits-h">
-        <h2 class="y2k-bar" id="visits-h">Hit Counter</h2>
-        <p class="y2k-lcd y2k-lcd-counter y2k-lcd-blue counter" id="counter" aria-label="Your visits">000001</p>
-        <p class="small center">your visits (this browser only)</p>
-      </section>
-
       <section class="y2k-box cursor-box" aria-labelledby="cur-h">
         <h2 class="y2k-bar" id="cur-h">Cursor</h2>
         <div class="cursor-picks" role="group" aria-label="Choose a mouse cursor">
@@ -156,6 +150,14 @@
   </div>
 
   <footer class="footer">
+    <div class="hits" role="group" aria-label="Hit counter">
+      <dl class="hits-row">
+        <div><dt>Today:</dt><dd id="hits-today">--</dd></div>
+        <div><dt>Total:</dt><dd id="hits-total">--</dd></div>
+        <div><dt>#Viewing:</dt><dd id="hits-viewing">--</dd></div>
+      </dl>
+      <p class="hits-by">Portal Counters 1.0 by siena.codes</p>
+    </div>
     <ul class="buttons" aria-label="Badges">
       <li><span class="b88 b-a">siena<br><b>.codes</b></span></li>
       <li><span class="b88 b-b">best viewed w/<br><b>any</b> browser ;)</span></li>
