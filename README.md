@@ -32,6 +32,18 @@ Run `script/fetch-y2k` first, then:
 python3 -m http.server 4220 --directory site
 ```
 
+## Hit counter server
+
+`counter/` is a small Roda app behind the Today, Total and #Viewing strip in the portal's footer. It runs at `counter.siena.codes` on the shared droplet, not on Pages. It has one route, `POST /hits`, which counts the visitor and answers with the three numbers. It sets no cookies and stores no addresses, only one count per day. `counter/deploy/README.md` covers setup and what each number means. Until the server is live the strip shows dashes.
+
+```bash
+BUNDLE_GEMFILE=counter/Gemfile bundle exec ruby script/test_counter.rb
+```
+
+```bash
+cd counter && SITE_URL=http://localhost:4220 bundle exec puma --bind tcp://127.0.0.1:9298
+```
+
 ## Going live at the apex
 
 1. Push to `main`, then turn on Pages with Actions as the source:

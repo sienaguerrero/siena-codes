@@ -1,0 +1,94 @@
+name: counter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/counter.yml
+      - .ruby-version
+      - script/test_counter.rb
+      - counter/**
+  pull_request:
+    paths:
+      - .github/workflows/counter.yml
+      - .ruby-version
+      - script/test_counter.rb
+      - counter/**
+  workflow_dispatch:
+
+concurrency:
+  group: counter-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_GEMFILE: counter/Gemfile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: bundle exec ruby script/test_counter.rb
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the app to the droplet and restart it
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh="ssh -i $HOME/.ssh/deploy"
+          rsync -az --delete --relative -e "$ssh" .ruby-version counter/ "deploy@$DEPLOY_HOST:/srv/counter/"
+          $ssh "deploy@$DEPLOY_HOST" 'export PATH="$HOME/.rbenv/shims:$PATH" && cd /srv/counter/counter && BUNDLE_DEPLOYMENT=true BUNDLE_PATH=/srv/counter/bundle bundle install --quiet && sudo systemctl restart counter'
+      - name: Check that the server answers
+        run: curl -s --fail --retry 5 --retry-delay 2 --retry-all-errors https://counter.siena.codes/ | grep -q "hit counter"
+      - name: Check that a hit from another origin is refused
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'origin: https://example.com' https://counter.siena.codes/hits)
+          test "$status" = 403
+      - name: Check that the droplet runs the committed unit
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+        run: |
+          unit=$(ssh -i ~/.ssh/deploy "deploy@$DEPLOY_HOST" sh /srv/counter/counter/deploy/check_unit.sh) || true
+          case "$unit" in
+            current) ;;
+            reload)
+              echo "::error::counter.service changed on disk but systemd has not reloaded it. Run the steps in counter/deploy/README.md."
+              exit 1 ;;
+            differs)
+              echo "::error::The installed counter.service is not the committed one. Install it with the steps in counter/deploy/README.md."
+              exit 1 ;;
+            *)
+              echo "::error::Couldn't read the installed or committed counter.service."
+              exit 1 ;;
+          esac
+      - name: Check that the droplet has the committed Caddy site and a Caddyfile that loads
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy "deploy@$DEPLOY_HOST" '
+            site=/etc/caddy/sites/counter.caddy
+            if ! cmp -s "$site" /srv/counter/counter/deploy/counter.caddy; then
+              echo "::error::$site is not the committed counter.caddy. Install it with the steps in counter/deploy/README.md."
+              exit 1
+            fi
+            if ! caddy validate --config /etc/caddy/Caddyfile > /dev/null 2>&1; then
+              echo "::error::/etc/caddy/Caddyfile does not load, so Caddy would not start after a restart, for any site on the droplet."
+              exit 1
+            fi
+          '
