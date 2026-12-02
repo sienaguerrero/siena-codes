@@ -41,7 +41,8 @@ module Guestbook
         refuse(403, "Entries come from the guestbook page.") unless env["HTTP_ORIGIN"] == deps[:site_url]
         refuse(415, "Send JSON.") unless request.content_type.to_s.match?(JSON_TYPE)
         fields = parsed_body
-        no_content if fields.is_a?(Hash) && !fields.fetch("website", "").to_s.empty?
+        website = fields["website"] if fields.is_a?(Hash)
+        no_content if website.is_a?(String) && !website.empty?
         entry = Entries.clean(fields)
         refuse(400, "An entry is a name up to 40 characters and a message up to 280.") unless entry
         save(deps, entry)

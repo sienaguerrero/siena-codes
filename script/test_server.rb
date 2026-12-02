@@ -105,6 +105,40 @@ end
 status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", good.merge("website" => "https://spam.test"), JSON_HEADERS) })
 check.call(status == 204 && size.zero?, "a filled honeypot answered #{status} and stored #{size}, expected 204 and nothing stored")
 
+[false, 0, nil, ""].each do |website|
+  status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", good.merge("website" => website), JSON_HEADERS) })
+  check.call(status == 204 && size == 1, "an entry with website #{website.inspect} answered #{status} and stored #{size}, expected 204 and 1 stored")
+end
+
+status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", good.merge("from" => nil), JSON_HEADERS) })
+check.call(status == 204 && size == 1, "an entry with a null from answered #{status} and stored #{size}, expected 204 and 1 stored")
+
+["\u200B", "\u202E\u200F", "\u00A0\u2060"].each do |blank|
+  status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", good.merge("name" => blank), JSON_HEADERS) })
+  check.call(status == 400 && size.zero?, "a name of #{blank.dump} answered #{status} and stored #{size}, expected 400 and nothing stored")
+end
+
+family = "\u{1F469}\u200D\u{1F467}"
+cleaned = Guestbook::Entries.clean("name" => "\u202EelyK\u2066", "text" => "one\u2028two #{family}")
+check.call(cleaned == { "name" => "elyK", "from" => "", "text" => "one two #{family}" }, "direction marks and line separators were cleaned to #{cleaned.inspect}")
+
+_, headers, = call.call(app, "POST", "/entries", JSON.generate(good.merge("pad" => "x" * 2048)), JSON_HEADERS)
+check.call(headers["access-control-allow-origin"] == SITE, "the app's own 413 has no allow-origin header, which the deploy check reads to tell it from Caddy's")
+
+Dir.mktmpdir do |dir|
+  db = File.join(dir, "guestbook.sqlite3")
+  busy = server.call(path: db)
+  other = SQLite3::Database.new(db)
+  other.execute("BEGIN IMMEDIATE")
+  unlock = Thread.new do
+    sleep 0.2
+    other.execute("COMMIT")
+  end
+  status, = call.call(busy, "POST", "/entries", good, JSON_HEADERS)
+  unlock.join
+  check.call(status == 204, "an entry sent while another connection held the write lock answered #{status}, expected 204")
+end
+
 status, headers, body = call.call(app, "OPTIONS", "/entries", nil, "HTTP_ORIGIN" => SITE, "HTTP_ACCESS_CONTROL_REQUEST_METHOD" => "POST")
 check.call(status == 204 && body.empty?, "the preflight answered #{status}")
 check.call(headers["access-control-allow-origin"] == SITE && headers["access-control-allow-methods"] == "POST" &&

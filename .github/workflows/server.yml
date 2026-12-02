@@ -96,8 +96,13 @@ jobs:
           '
       - name: Check that Caddy refuses a body over the cap
         run: |
-          status=$(head -c 20000 /dev/zero | curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -H 'origin: https://siena.codes' --data-binary @- https://guestbook.siena.codes/entries)
+          answer=$(head -c 20000 /dev/zero | curl -s -o /dev/null -D - -X POST -H 'content-type: application/json' -H 'origin: https://siena.codes' --data-binary @- https://guestbook.siena.codes/entries)
+          status=$(printf '%s\n' "$answer" | awk 'NR == 1 { print $2 }')
           if [ "$status" != 413 ]; then
             echo "::error::A 20KB POST answered $status, not 413. Caddy is not running the committed guestbook.caddy."
+            exit 1
+          fi
+          if printf '%s\n' "$answer" | grep -qi '^access-control-allow-origin:'; then
+            echo "::error::A 20KB POST reached the app, which refused it. Caddy is not running the committed guestbook.caddy."
             exit 1
           fi

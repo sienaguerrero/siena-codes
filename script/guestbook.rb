@@ -37,10 +37,11 @@ module Guestbook
       ids = ENV.fetch("IDS").split(",").map { |id| Integer(id) }
       db = SQLite3::Database.new(ENV.fetch("GUESTBOOK_DB"))
       db.busy_timeout = 5000
-      before = db.get_first_value("SELECT COUNT(*) FROM entries")
-      ids.each { |id| db.execute("DELETE FROM entries WHERE id = ?", [id]) }
-      left = db.get_first_value("SELECT COUNT(*) FROM entries")
-      puts JSON.generate("deleted" => before - left, "left" => left)
+      deleted = ids.uniq.sum do |id|
+        db.execute("DELETE FROM entries WHERE id = ?", [id])
+        db.changes
+      end
+      puts JSON.generate("deleted" => deleted, "left" => db.get_first_value("SELECT COUNT(*) FROM entries"))
     RUBY
 
     Failed = Class.new(StandardError)
