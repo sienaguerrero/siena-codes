@@ -53,7 +53,6 @@
 .count { display: inline-block; color: var(--mute); font-weight: normal; }
 
 .clock { display: block; margin: 6px 10px 2px; padding: 4px 0; }
-.counter { display: block; width: max-content; margin: 6px auto 4px !important; }
 
 .sites { list-style: none; margin: 0; padding: 0 10px 4px; }
 .site {
@@ -158,6 +157,37 @@
   margin: 0 0 8px;
 }
 .footer .small { color: var(--deep); }
+
+.hits {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  font: 11px/1 Tahoma, Verdana, sans-serif;
+  color: #d5dadb;
+  background: #000;
+  border: 1px solid #000;
+  box-shadow: inset 0 0 0 1px #f2f4f4;
+  padding: 1px;
+}
+.hits-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 5px 14px 6px 6px;
+  background: linear-gradient(180deg, #7b8384, #4c5354 55%, #3a4041);
+}
+.hits-row div { display: flex; align-items: baseline; gap: 4px; }
+.hits-row dt { color: #e6eaea; }
+.hits-row dd { margin: 0; font: 13px/1 var(--y2k-font-mono); color: #c3c9ca; letter-spacing: 1px; }
+.hits-by {
+  margin: 0;
+  padding: 4px 10px 5px;
+  text-align: center;
+  color: #c9cfd0;
+  text-decoration: underline;
+}
 
 .learn { grid-template-columns: 190px minmax(0, 1fr); }
 .learn .left { position: sticky; top: 10px; }

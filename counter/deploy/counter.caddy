@@ -1,0 +1,6 @@
+counter.siena.codes {
+	request_body {
+		max_size 1KB
+	}
+	reverse_proxy 127.0.0.1:9298
+}
