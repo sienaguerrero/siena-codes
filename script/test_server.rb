@@ -86,6 +86,9 @@ check.call(status == 204 && size == 1, "an entry at the length limits answered #
 status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", "{not json", JSON_HEADERS) })
 check.call(status == 400 && size.zero?, "a broken body answered #{status}, expected 400")
 
+status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", "", JSON_HEADERS) })
+check.call(status == 400 && size.zero?, "an empty body answered #{status}, expected 400")
+
 status, _, size = entries_before.call(->(a) { call.call(a, "POST", "/entries", "{\"name\":\"\xFF\",\"text\":\"x\"}".b, JSON_HEADERS) })
 check.call(status == 400 && size.zero?, "a body that isn't UTF-8 answered #{status}, expected 400")
 

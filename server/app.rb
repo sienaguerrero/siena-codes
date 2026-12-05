@@ -69,7 +69,7 @@ module Guestbook
       end
 
       def parsed_body
-        body = env["rack.input"]&.read(MAX_BYTES + 1).to_s
+        body = +(env["rack.input"]&.read(MAX_BYTES + 1) || "")
         refuse(413, "That request is too big.") if body.bytesize > MAX_BYTES
         body.force_encoding(Encoding::UTF_8)
         refuse(400, "That body isn't JSON.") unless body.valid_encoding?
