@@ -62,4 +62,13 @@ const SITES = [
     tags: "music lyrics recommender doc2vec machine learning 2019 songs",
     button: "y2k-b88 y2k-b88-groove",
   },
+  {
+    sub: "viewsource",
+    title: "View Source",
+    blurb: "Every Y2K piece behind these sites, with its markup and CSS ready to copy.",
+    channel: "Web Design",
+    opened: "12.06.2026",
+    tags: "y2k css html components library view source copy",
+    button: "y2k-b88 y2k-b88-ink",
+  },
 ];
