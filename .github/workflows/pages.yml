@@ -9,9 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - id: y2k
+        run: echo "tag=$(cut -d' ' -f1 y2k-ui.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: sienaguerrero/y2k-ui
+          ref: refs/tags/${{ steps.y2k.outputs.tag }}
+          ssh-key: ${{ secrets.Y2K_UI_DEPLOY_KEY }}
+          path: .y2k-ui
+          persist-credentials: false
+      - run: script/fetch-y2k
+        env:
+          Y2K_UI_DIR: .y2k-ui
       - run: mkdir _site && cp -R site/. _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -29,4 +41,4 @@ jobs:
       cancel-in-progress: false
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

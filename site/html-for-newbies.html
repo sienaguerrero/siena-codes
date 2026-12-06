@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML for Newbies · siena.codes</title>
 <meta name="description" content="How the siena.codes portal is made, with code you can copy.">
+<meta property="og:title" content="HTML for Newbies · siena.codes">
+<meta property="og:description" content="How the siena.codes portal is made, with code you can copy.">
+<meta property="og:url" content="https://siena.codes/html-for-newbies.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siena.codes/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The siena.codes wordmark on a starry blue sky, with the tagline: your portal to the siena.codes web">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://siena.codes/html-for-newbies.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="y2k.css">
@@ -24,6 +33,7 @@
     <nav class="y2k-tabs" aria-label="Portal">
       <a href="/" class="y2k-tab">Portal</a>
       <a href="html-for-newbies.html" class="y2k-tab" aria-current="page">HTML for Newbies</a>
+      <a href="svg-anatomy.html" class="y2k-tab">SVG Anatomy</a>
       <a href="https://sienaguerrero.com" class="y2k-tab">sienaguerrero.com</a>
     </nav>
   </header>
@@ -81,7 +91,7 @@
 <pre><code>.bar {
   color: #fff;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, .35);
-  background: linear-gradient(90deg, #05506e, #0a86a8 70%, #22bfd8);
+  background: linear-gradient(90deg, #05506e, #0a86a8 70%, #5fd8ee);
 }</code></pre>
       </section>
 
@@ -118,7 +128,7 @@
   background-image:
     radial-gradient(circle at 25% 25%, rgba(255,255,255,.55) 0 1.5px, transparent 2px),
     radial-gradient(circle at 75% 70%, rgba(255,255,255,.4) 0 1px, transparent 1.5px),
-    linear-gradient(180deg, #22bfd8, #d2f5fb);
+    linear-gradient(180deg, #5fd8ee, #d2f5fb);
   background-size: 28px 28px, 41px 41px, 100% 100%;
   background-attachment: fixed;
 }</code></pre>
@@ -130,7 +140,7 @@
         <div class="demo"><span class="y2k-wordmark demo-logo"><a href="/">chrome</a></span></div>
 <pre><code>.logo a {
   background: linear-gradient(180deg,
-    #0a86a8 0%, #d2f5fb 45%, #05506e 50%, #22bfd8 100%);
+    #0a86a8 0%, #d2f5fb 45%, #05506e 50%, #5fd8ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -141,7 +151,7 @@
       <section class="y2k-box lesson" id="ticker" aria-labelledby="l7">
         <h2 class="y2k-bar" id="l7">7. Scrolling ticker</h2>
         <p>Old sites used the <code>&lt;marquee&gt;</code> tag. It still works in most browsers, but the HTML standard lists it as obsolete, so the What's New bar uses a CSS animation instead. The list starts just past the right edge, slides all the way out on the left, and starts over. Hover pauses it, and so does the little button on the end for anyone without a mouse.</p>
-        <div class="demo"><div class="y2k-ticker demo-ticker" role="marquee" aria-label="Demo ticker"><span class="y2k-ticker-label">News</span><div class="y2k-ticker-track"><ul class="y2k-ticker-items"><li>you are reading a tutorial</li><li>pause me by hovering</li></ul></div><button type="button" class="y2k-ticker-pause" aria-pressed="false" aria-label="Pause the ticker">&#8214;</button></div></div>
+        <div class="demo"><div class="y2k-marquee demo-ticker" role="marquee" aria-label="Demo ticker"><span class="y2k-marquee-label">News</span><div class="y2k-marquee-track"><ul class="y2k-marquee-items"><li>you are reading a tutorial</li><li>pause me by hovering</li></ul></div><button type="button" class="y2k-marquee-pause" aria-pressed="false" aria-label="Pause the marquee">&#8214;</button></div></div>
 <pre><code>.ticker-items {
   display: flex;
   animation: scroll 38s linear infinite;

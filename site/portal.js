@@ -166,14 +166,17 @@ function tickClock() {
   $("#date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
-function countVisit() {
-  let n = 1;
+const COUNTER_URL = location.hostname === "localhost" ? "http://localhost:9298" : "https://counter.siena.codes";
+
+async function countVisit() {
   try {
-    n = Number(localStorage.getItem("visits") || 0) + 1;
-    localStorage.setItem("visits", String(n));
+    const response = await fetch(`${COUNTER_URL}/hits`, { method: "POST" });
+    if (!response.ok) return;
+    const counts = await response.json();
+    for (const key of ["today", "total", "viewing"]) {
+      if (Number.isInteger(counts[key])) $(`#hits-${key}`).textContent = String(counts[key]);
+    }
   } catch {}
-  $("#counter").textContent = String(n).padStart(6, "0");
-  $("#counter").setAttribute("aria-label", `${n} visits from you`);
 }
 
 const SPRITES = {
@@ -222,8 +225,8 @@ const SPRITES = {
     trail: "♥",
   },
 };
-const PIXEL = { o: "#05506e", y: "#fff0aa", w: "#ffffff", c: "#22bfd8" };
-const TRAIL_COLORS = ["#22bfd8", "#fff0aa", "#0a86a8"];
+const PIXEL = { o: "#05506e", y: "#fff0aa", w: "#ffffff", c: "#5fd8ee" };
+const TRAIL_COLORS = ["#5fd8ee", "#fff0aa", "#0a86a8"];
 let cursorMode = "plain";
 let lastTrail = { t: 0, x: 0, y: 0 };
 
@@ -284,6 +287,7 @@ function greetConsole() {
     "font: bold 16px Verdana, sans-serif; color: #fff0aa; background: #05506e; padding: 4px 10px; border-radius: 3px;"
   );
   console.log("Hi, DevTools friend. Lessons: https://siena.codes/html-for-newbies.html");
+  console.log("Since you are here: sign the guestbook at https://siena.codes/guestbook.html");
 }
 
 renderSites();

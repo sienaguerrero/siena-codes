@@ -7,7 +7,7 @@
   ooyywyyoo     Take whatever you like.
     oyyyo
      oyo        Lessons: https://siena.codes/html-for-newbies.html
-      o
+      o         Psst: there is a guestbook at /guestbook.html
       o
 -->
 <html lang="en">
@@ -19,6 +19,12 @@
 <meta property="og:title" content="siena.codes portal">
 <meta property="og:description" content="Your portal to the siena.codes web.">
 <meta property="og:url" content="https://siena.codes/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siena.codes/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The siena.codes wordmark on a starry blue sky, with the tagline: your portal to the siena.codes web">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://siena.codes/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="y2k.css">
@@ -39,6 +45,7 @@
     <nav class="y2k-tabs" aria-label="Portal">
       <a href="/" class="y2k-tab" aria-current="page">Portal</a>
       <a href="html-for-newbies.html" class="y2k-tab">HTML for Newbies</a>
+      <a href="svg-anatomy.html" class="y2k-tab">SVG Anatomy</a>
       <a href="https://sienaguerrero.com" class="y2k-tab">sienaguerrero.com</a>
     </nav>
 
@@ -51,10 +58,10 @@
     </form>
   </header>
 
-  <div class="y2k-ticker" id="whatsnew" role="marquee" aria-label="What's new">
-    <span class="y2k-ticker-label">What's New</span>
-    <div class="y2k-ticker-track">
-      <ul class="y2k-ticker-items">
+  <div class="y2k-marquee" id="whatsnew" role="marquee" aria-label="What's new">
+    <span class="y2k-marquee-label">What's New</span>
+    <div class="y2k-marquee-track">
+      <ul class="y2k-marquee-items">
         <li><b>11.13.2026</b> NEW! sixstrand.siena.codes</li>
         <li><b>11.08.2026</b> NEW! 88x31.siena.codes</li>
         <li><b>11.05.2026</b> NEW! groover.siena.codes, back from 2019</li>
@@ -64,7 +71,7 @@
         <li><b>10.28.2026</b> NEW! notafriendof.siena.codes</li>
       </ul>
     </div>
-    <button type="button" class="y2k-ticker-pause" aria-pressed="false" aria-label="Pause the ticker">&#8214;</button>
+    <button type="button" class="y2k-marquee-pause" aria-pressed="false" aria-label="Pause the marquee">&#8214;</button>
   </div>
 
   <div class="layout">
@@ -80,12 +87,6 @@
         <h2 class="y2k-bar" id="clock-h">Local Time</h2>
         <p class="y2k-lcd y2k-clock y2k-lcd-yellow clock" id="clock">--:--:--</p>
         <p class="small center" id="date"></p>
-      </section>
-
-      <section class="y2k-box" aria-labelledby="visits-h">
-        <h2 class="y2k-bar" id="visits-h">Hit Counter</h2>
-        <p class="y2k-lcd y2k-lcd-counter y2k-lcd-blue counter" id="counter" aria-label="Your visits">000001</p>
-        <p class="small center">your visits (this browser only)</p>
       </section>
 
       <section class="y2k-box cursor-box" aria-labelledby="cur-h">
@@ -149,6 +150,14 @@
   </div>
 
   <footer class="footer">
+    <div class="hits" role="group" aria-label="Hit counter">
+      <dl class="hits-row">
+        <div><dt>Today:</dt><dd id="hits-today">--</dd></div>
+        <div><dt>Total:</dt><dd id="hits-total">--</dd></div>
+        <div><dt>#Viewing:</dt><dd id="hits-viewing">--</dd></div>
+      </dl>
+      <p class="hits-by">Portal Counters 1.0 by siena.codes</p>
+    </div>
     <ul class="buttons" aria-label="Badges">
       <li><span class="b88 b-a">siena<br><b>.codes</b></span></li>
       <li><span class="b88 b-b">best viewed w/<br><b>any</b> browser ;)</span></li>

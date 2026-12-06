@@ -4,20 +4,44 @@ A Y2K-style web portal for the projects that live on siena.codes subdomains. Pla
 
 ## Shared look
 
-The sky, bevels, wordmark, tabs, ticker, LCDs and blinkie come from [y2k-ui](https://github.com/sienaguerrero/y2k-ui), vendored as `site/y2k.css` and `site/y2k.js`. `site/style.css` holds only this site's own layout: the three columns, the directory list, the 88x31 badges, the cursor picker and the lessons page. To pick up a newer library, run the sync from a checkout that sits next to this one (or pass its path), then commit the two files and `y2k-ui.lock`, which records the library commit:
+The sky, bevels, wordmark, tabs, marquee, LCDs and blinkie come from y2k-ui, a private repo. `y2k-ui.lock` pins a release by tag and full commit SHA. `site/y2k.css` and `site/y2k.js` are downloaded from that release and ignored by Git. `site/style.css` holds only this site's own layout: the three columns, the directory list, the 88x31 badges, the cursor picker and the lessons page.
+
+Download the pinned files after cloning and whenever `y2k-ui.lock` changes. This uses your own GitHub login:
 
 ```bash
-script/sync-y2k
+script/fetch-y2k
 ```
+
+To move to another release, pass its tag, check the pages, then commit `y2k-ui.lock`:
+
+```bash
+script/fetch-y2k v0.3.0
+```
+
+The Pages workflow reads y2k-ui with a read-only deploy key, stored as the `Y2K_UI_DEPLOY_KEY` Actions secret. The build stops if the download fails or the tag no longer points to the pinned commit. Release tags never move. A fix gets a new tag.
 
 ## Adding a site
 
-Add an entry to `SITES` in `site/portal.js` and a line to the What's New ticker in `site/index.html`. Channels, counts, search, and the webring all read from `SITES`.
+Add an entry to `SITES` in `site/portal.js` and a line to the What's New marquee in `site/index.html`. Channels, counts, search, and the webring all read from `SITES`.
 
 ## Run locally
 
+Run `script/fetch-y2k` first, then:
+
 ```bash
 python3 -m http.server 4220 --directory site
+```
+
+## Hit counter server
+
+`counter/` is a small Roda app behind the Today, Total and #Viewing strip in the portal's footer. It runs at `counter.siena.codes` on the shared droplet, not on Pages. It has one route, `POST /hits`, which counts the visitor and answers with the three numbers. It sets no cookies and stores no addresses, only one count per day. `counter/deploy/README.md` covers setup and what each number means. Until the server is live the strip shows dashes.
+
+```bash
+BUNDLE_GEMFILE=counter/Gemfile bundle exec ruby script/test_counter.rb
+```
+
+```bash
+cd counter && SITE_URL=http://localhost:4220 bundle exec puma --bind tcp://127.0.0.1:9298
 ```
 
 ## Guestbook server
