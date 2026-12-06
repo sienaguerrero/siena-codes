@@ -1,0 +1,32 @@
+.toc { margin: 0 0 10px; padding-left: 26px; }
+.toc li { padding: 2px 0; }
+.intro h1.y2k-bar { font-size: 14px; }
+.lesson p, .intro p { margin-top: 0; margin-bottom: 10px; }
+.lesson pre {
+  margin: 0 10px 10px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font: 12px/1.5 var(--y2k-font-mono);
+  color: var(--lime);
+  background: #10210a;
+  border: 2px inset #6a7a5a;
+}
+code, kbd { font-family: var(--y2k-font-mono); }
+p code { background: var(--foam); padding: 0 3px; }
+kbd {
+  padding: 0 4px;
+  font-size: 11px;
+  background: linear-gradient(180deg, #fff, var(--silver));
+  border: 1px solid var(--silver-lo);
+  border-radius: 3px;
+}
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 10px !important;
+  background: repeating-conic-gradient(#f4f6fa 0 25%, #ffffff 0 50%) 0 0 / 16px 16px;
+  border: 1px dashed var(--sea);
+}
