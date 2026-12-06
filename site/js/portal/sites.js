@@ -6,7 +6,7 @@ const SITES = [
     channel: "TV & Pop Culture",
     opened: "10.28.2026",
     tags: "housewives reality tv taglines api data",
-    button: "b-yellow",
+    button: "y2k-b88",
   },
   {
     sub: "blinkie",
@@ -15,7 +15,7 @@ const SITES = [
     channel: "Arts & Crafts",
     opened: "11.01.2026",
     tags: "glitter gif blinkie sparkle y2k text maker",
-    button: "b-glitter",
+    button: "y2k-b88 y2k-b88-glitter",
   },
   {
     sub: "88x31",
@@ -24,7 +24,7 @@ const SITES = [
     channel: "Arts & Crafts",
     opened: "11.08.2026",
     tags: "button badge 88x31 maker png gif y2k webring",
-    button: "b-chrome",
+    button: "y2k-b88 y2k-b88-chrome",
   },
   {
     sub: "quarterinch",
@@ -33,7 +33,7 @@ const SITES = [
     channel: "Arts & Crafts",
     opened: "10.30.2026",
     tags: "quilt quilting sewing math symmetry wallpaper groups yardage",
-    button: "b-quilt",
+    button: "y2k-b88 y2k-b88-quilt",
   },
   {
     sub: "sixstrand",
@@ -42,7 +42,7 @@ const SITES = [
     channel: "Arts & Crafts",
     opened: "11.13.2026",
     tags: "embroidery floss thread dmc color match fabric cross stitch sewing",
-    button: "b-floss",
+    button: "y2k-b88 y2k-b88-floss",
   },
   {
     sub: "austral",
@@ -51,7 +51,7 @@ const SITES = [
     channel: "Science",
     opened: "11.02.2026",
     tags: "climate charts antarctica ozone science 2017 harvey mudd",
-    button: "b-ice",
+    button: "y2k-b88 y2k-b88-ice",
   },
   {
     sub: "groover",
@@ -60,6 +60,6 @@ const SITES = [
     channel: "Music",
     opened: "11.05.2026",
     tags: "music lyrics recommender doc2vec machine learning 2019 songs",
-    button: "b-groove",
+    button: "y2k-b88 y2k-b88-groove",
   },
 ];
