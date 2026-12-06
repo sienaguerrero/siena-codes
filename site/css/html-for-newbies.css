@@ -1,0 +1,22 @@
+.demo-bar { margin: 0; flex: 1; }
+.demo-logo { font-size: 40px; }
+.demo-ticker { flex: 1; min-width: 0; }
+.demo-doll { image-rendering: pixelated; }
+.stars-demo {
+  height: 90px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,.55) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 75% 70%, rgba(255,255,255,.4) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, var(--cyan), var(--foam));
+  background-size: 28px 28px, 41px 41px, 100% 100%;
+}
+.sprite-demo .grid {
+  margin: 0;
+  padding: 6px 8px;
+  font: 13px/1.1 var(--y2k-font-mono);
+  color: var(--deep);
+  background: #fff;
+  border: 1px solid var(--silver-lo);
+}
+.sprite-demo .arrow { font-size: 22px; color: var(--sea); }
+#sprite { image-rendering: pixelated; }

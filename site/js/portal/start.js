@@ -1,0 +1,10 @@
+renderSites();
+renderChannels();
+wireSearch();
+wireRing();
+filter();
+wireCursor();
+countVisit();
+greetConsole();
+tickClock();
+setInterval(tickClock, 1000);

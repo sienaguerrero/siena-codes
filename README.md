@@ -4,7 +4,7 @@ A Y2K-style web portal for the projects that live on siena.codes subdomains. Pla
 
 ## Shared look
 
-The sky, bevels, wordmark, tabs, marquee, LCDs and blinkie come from y2k-ui, a private repo. `y2k-ui.lock` pins a release by tag and full commit SHA. `site/y2k.css` and `site/y2k.js` are downloaded from that release and ignored by Git. `site/style.css` holds only this site's own layout: the three columns, the directory list, the 88x31 badges, the cursor picker and the lessons page.
+The sky, bevels, wordmark, tabs, marquee, LCDs and blinkie come from y2k-ui, a private repo. `y2k-ui.lock` pins a release by tag and full commit SHA. `site/y2k.css` and `site/y2k.js` are downloaded from that release and ignored by Git. This site's own CSS is in `site/css/`, and each page links only the files it uses (see Where things live).
 
 Download the pinned files after cloning and whenever `y2k-ui.lock` changes. This uses your own GitHub login:
 
@@ -20,9 +20,19 @@ script/fetch-y2k v0.3.0
 
 The Pages workflow reads y2k-ui with a read-only deploy key, stored as the `Y2K_UI_DEPLOY_KEY` Actions secret. The build stops if the download fails or the tag no longer points to the pinned commit. Release tags never move. A fix gets a new tag.
 
+## Where things live
+
+- `site/css/shared.css`: the page width, the column grid, the footer, and the small text helpers. Every page links it first.
+- `site/css/b88.css`: the 88x31 badges, used by the portal and the lessons.
+- `site/css/portal/`: the home page, one file per area: `masthead.css` (search and What's New), `left.css` (channels, clock, cursor picker and trail, webring), `directory.css` (the site list), `right.css` (webmaster and under construction), and `hits.css` (the hit counter).
+- `site/css/lesson.css`: what both lesson pages share. `html-for-newbies.css` and `svg-anatomy.css` hold each lesson's own demos.
+- `site/js/portal/`: the home page scripts, loaded in order at the bottom of `site/index.html`. They share one global scope, so a file can use anything from a file listed above it. `sites.js` is the site list, `directory.js` draws it with its channels and search, `helpers.js` has the shortcuts they share, and `start.js` runs everything. `ring.js`, `clock.js`, `counter.js`, `cursor.js` and `console.js` each do what they say.
+- `site/js/guestbook.js`: the guestbook page.
+- `site/js/svg-anatomy.js`: the SVG Anatomy lesson.
+
 ## Adding a site
 
-Add an entry to `SITES` in `site/portal.js` and a line to the What's New marquee in `site/index.html`. Channels, counts, search, and the webring all read from `SITES`.
+Add an entry to `SITES` in `site/js/portal/sites.js` and a line to the What's New marquee in `site/index.html`. Channels, counts, search, and the webring all read from `SITES`.
 
 ## Run locally
 

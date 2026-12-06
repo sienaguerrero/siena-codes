@@ -1,0 +1,57 @@
+.channels { list-style: none; padding: 0; margin: 0 0 10px; }
+.channels button {
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  padding: 3px 4px 3px 16px;
+  color: var(--link);
+  text-decoration: underline;
+  position: relative;
+}
+.channels button::before {
+  content: "\25B8";
+  position: absolute;
+  left: 4px;
+  color: var(--sea);
+  text-decoration: none;
+}
+.channels button:hover {
+  color: var(--deep);
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--cyan);
+}
+.channels button.on { font-weight: bold; color: var(--ink); text-decoration: none; background: var(--foam); }
+.count { display: inline-block; color: var(--mute); font-weight: normal; }
+
+.clock { display: block; margin: 6px 10px 2px; padding: 4px 0; }
+
+.ring { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+
+.cursor-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+@media (hover: none), (pointer: coarse) { .cursor-box { display: none; } }
+
+.trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1;
+  animation: trail-fade .8s ease-out forwards;
+}
+@keyframes trail-fade {
+  from { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+  to { opacity: 0; transform: translate(var(--x), calc(var(--y) + 18px)) scale(.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail { display: none; }
+}
+
+@media (max-width: 560px) {
+  .col > :has(#channels) { order: -3; }
+  .channels { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .channels button { width: auto; padding: 6px 8px 6px 18px; }
+  .channels button::before { left: 6px; }
+}
