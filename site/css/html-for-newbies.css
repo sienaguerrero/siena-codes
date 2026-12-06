@@ -1,3 +1,33 @@
+.b88, .b88:visited {
+  display: block;
+  padding-top: 4px;
+  width: 88px;
+  height: 31px;
+  overflow: hidden;
+  font: 9px/11px Verdana, Tahoma, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.6), inset -1px -1px 0 rgba(0,0,0,.35);
+  white-space: nowrap;
+}
+.b88 b { font-size: 9px; }
+.b-glitter {
+  background:
+    radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px),
+    linear-gradient(135deg, var(--butter), var(--foam), var(--cyan));
+  background-size: 9px 9px, 13px 13px, 100% 100%;
+  color: var(--deep);
+}
+.b-quilt {
+  background:
+    conic-gradient(#f8d98c 0 25%, #a8d4e6 0 50%, #f8d98c 0 75%, #a8d4e6 0) 0 0 / 15px 15px;
+  color: #2b3a12;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+.b-groove { background: repeating-linear-gradient(90deg, #111 0 6px, #2a2a2a 6px 12px); color: var(--lime); }
+
 .demo-bar { margin: 0; flex: 1; }
 .demo-logo { font-size: 40px; }
 .demo-ticker { flex: 1; min-width: 0; }

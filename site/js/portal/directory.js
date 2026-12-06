@@ -9,7 +9,7 @@ function renderSites() {
       li.dataset.channel = site.channel;
       li.dataset.text = `${site.sub} ${site.title} ${site.blurb} ${site.channel} ${site.tags} ${site.opened}`.toLowerCase();
       li.innerHTML = `
-        <a class="b88 ${site.button}" href="${url(site)}" aria-hidden="true" tabindex="-1">${site.sub}<br><b>.siena.codes</b></a>
+        <a class="${site.button}" href="${url(site)}" aria-hidden="true" tabindex="-1">${site.sub}<br><b>.siena.codes</b></a>
         <div class="site-body">
           <h3><a href="${url(site)}">${site.title}</a></h3>
           <p class="addr">${site.sub}.siena.codes</p>
