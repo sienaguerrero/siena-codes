@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" role="img">
+<title>How the siena.codes apps are served</title>
+<desc>Visitors look up a hostname and reach one small shared server over HTTPS. A firewall lets in 443 for visitors, 80 for Let's Encrypt and 22 for deploys, and drops everything else. Caddy holds the HTTPS certificates and routes each of four hostnames to its own app: the housewives-taglines API, Groover, diccionario and the portal hit counter. Each app runs as its own service. A push to GitHub runs a deploy that copies the new code over SSH and restarts that app. The taglines API redirects /random to tagline JSON on GitHub Pages, and Groover calls LRCLIB for lyrics and, optionally, Spotify for album art.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.th { font-size: 14px; font-weight: 500; }
+.ts { font-size: 12px; font-weight: 400; }
+.arr { fill: none; stroke: #4a5163; stroke-width: 1.5; }
+.dash { stroke-dasharray: 5 4; }
+.head { fill: none; stroke: #4a5163; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.frame { fill: none; stroke: #4a5163; stroke-width: 0.5; }
+.label { fill: #4b5568; }
+.plabel { fill: #05506e; }
+.gray rect, rect.gray { fill: #ffffff; stroke: #4a5163; }
+.gray .th { fill: #111827; } .gray .ts { fill: #4b5568; }
+.opt rect { stroke-dasharray: 4 3; stroke-width: 1; }
+.purple rect { fill: #d2f5fb; stroke: #05506e; }
+.purple .th { fill: #05506e; } .purple .ts { fill: #05506e; }
+.teal rect, rect.teal { fill: #05506e; stroke: #05506e; }
+.teal .th { fill: #ffffff; } .teal .ts { fill: #d2f5fb; }
+.chip rect { fill: #ffffff; stroke: #05506e; }
+.chip .ts { fill: #05506e; }
+.coral rect, rect.coral { fill: #fff0aa; stroke: #b8951a; }
+.coral .th { fill: #111827; } .coral .ts { fill: #4a3c00; }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M2 1L8 5L2 9"/></marker></defs>
+
+<g class="gray">
+<rect x="20" y="36" width="170" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="62" text-anchor="middle" dominant-baseline="central">DNS</text>
+<text class="ts" x="105" y="82" text-anchor="middle" dominant-baseline="central">Porkbun</text>
+</g>
+<g class="gray">
+<rect x="20" y="150" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="168" text-anchor="middle" dominant-baseline="central">Visitors</text>
+<text class="ts" x="105" y="188" text-anchor="middle" dominant-baseline="central">HTTPS to 4 hostnames</text>
+</g>
+<g class="gray">
+<rect x="20" y="240" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="258" text-anchor="middle" dominant-baseline="central">Let's Encrypt</text>
+<text class="ts" x="105" y="278" text-anchor="middle" dominant-baseline="central">Checks port 80</text>
+</g>
+<g class="gray">
+<rect x="20" y="538" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="556" text-anchor="middle" dominant-baseline="central">GitHub Actions</text>
+<text class="ts" x="105" y="576" text-anchor="middle" dominant-baseline="central">Deploys on push</text>
+</g>
+<line class="arr" x1="105" y1="148" x2="105" y2="111" marker-end="url(#arrow)"/>
+<text class="ts label" x="113" y="129" dominant-baseline="central">Looks up</text>
+
+<text class="ts label" x="246" y="108" text-anchor="middle" dominant-baseline="central">Firewall</text>
+<rect class="frame" x="210" y="122" width="72" height="486" rx="10" stroke-dasharray="4 4"/>
+<g class="gray">
+<rect x="218" y="150" width="56" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="246" y="168" text-anchor="middle" dominant-baseline="central">443</text>
+<text class="ts" x="246" y="188" text-anchor="middle" dominant-baseline="central">HTTPS</text>
+</g>
+<g class="gray">
+<rect x="218" y="240" width="56" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="246" y="258" text-anchor="middle" dominant-baseline="central">80</text>
+<text class="ts" x="246" y="278" text-anchor="middle" dominant-baseline="central">HTTP</text>
+</g>
+<g class="coral">
+<rect x="218" y="389" width="56" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="246" y="407" text-anchor="middle" dominant-baseline="central">Other</text>
+<text class="ts" x="246" y="427" text-anchor="middle" dominant-baseline="central">Closed</text>
+</g>
+<g class="gray">
+<rect x="218" y="538" width="56" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="246" y="556" text-anchor="middle" dominant-baseline="central">22</text>
+<text class="ts" x="246" y="576" text-anchor="middle" dominant-baseline="central">SSH</text>
+</g>
+<line class="arr" x1="192" y1="178" x2="215" y2="178" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="268" x2="215" y2="268" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="566" x2="215" y2="566" marker-end="url(#arrow)"/>
+
+<g class="purple">
+<rect x="302" y="40" width="490" height="582" rx="20" stroke-width="0.5"/>
+<text class="th" x="320" y="66" dominant-baseline="central">bondi</text>
+<text class="ts" x="320" y="86" dominant-baseline="central">One small shared server</text>
+</g>
+
+<g class="teal">
+<rect x="320" y="122" width="216" height="392" rx="8" stroke-width="0.5"/>
+<text class="th" x="428" y="476" text-anchor="middle" dominant-baseline="central">Caddy on 80 and 443</text>
+<text class="ts" x="428" y="496" text-anchor="middle" dominant-baseline="central">HTTPS certs, routes by hostname</text>
+</g>
+<g class="chip">
+<rect x="344" y="156" width="180" height="32" rx="6" stroke-width="0.5"/>
+<text class="ts" x="434" y="172" text-anchor="middle" dominant-baseline="central">api.notafriendof.siena.codes</text>
+<rect x="344" y="244" width="180" height="32" rx="6" stroke-width="0.5"/>
+<text class="ts" x="434" y="260" text-anchor="middle" dominant-baseline="central">groover.siena.codes</text>
+<rect x="344" y="332" width="180" height="32" rx="6" stroke-width="0.5"/>
+<text class="ts" x="434" y="348" text-anchor="middle" dominant-baseline="central">palabra.siena.codes</text>
+<rect x="344" y="420" width="180" height="32" rx="6" stroke-width="0.5"/>
+<text class="ts" x="434" y="436" text-anchor="middle" dominant-baseline="central">counter.siena.codes</text>
+</g>
+<line class="arr" x1="278" y1="178" x2="317" y2="178" marker-end="url(#arrow)"/>
+<line class="arr" x1="278" y1="268" x2="317" y2="268" marker-end="url(#arrow)"/>
+
+<rect class="frame" x="560" y="122" width="216" height="392" rx="12" stroke-dasharray="4 4"/>
+<text class="ts plabel" x="668" y="496" text-anchor="middle" dominant-baseline="central">One service per app</text>
+<g class="teal">
+<rect x="572" y="136" width="192" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="668" y="162" text-anchor="middle" dominant-baseline="central">housewives-taglines</text>
+<text class="ts" x="668" y="182" text-anchor="middle" dominant-baseline="central">/random, /quiz, seating chart</text>
+</g>
+<g class="teal">
+<rect x="572" y="224" width="192" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="668" y="250" text-anchor="middle" dominant-baseline="central">Groover</text>
+<text class="ts" x="668" y="270" text-anchor="middle" dominant-baseline="central">Song picks from lyrics</text>
+</g>
+<g class="teal">
+<rect x="572" y="312" width="192" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="668" y="338" text-anchor="middle" dominant-baseline="central">diccionario</text>
+<text class="ts" x="668" y="358" text-anchor="middle" dominant-baseline="central">Spanish to English lookups</text>
+</g>
+<g class="teal">
+<rect x="572" y="400" width="192" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="668" y="426" text-anchor="middle" dominant-baseline="central">Hit counter</text>
+<text class="ts" x="668" y="446" text-anchor="middle" dominant-baseline="central">Counts portal visitors</text>
+</g>
+<line class="arr" x1="526" y1="172" x2="569" y2="172" marker-end="url(#arrow)"/>
+<line class="arr" x1="526" y1="260" x2="569" y2="260" marker-end="url(#arrow)"/>
+<line class="arr" x1="526" y1="348" x2="569" y2="348" marker-end="url(#arrow)"/>
+<line class="arr" x1="526" y1="436" x2="569" y2="436" marker-end="url(#arrow)"/>
+
+<g class="teal">
+<rect x="320" y="538" width="216" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="428" y="556" text-anchor="middle" dominant-baseline="central">Deploys over SSH</text>
+<text class="ts" x="428" y="576" text-anchor="middle" dominant-baseline="central">Copies new code to the server</text>
+</g>
+<line class="arr" x1="278" y1="566" x2="317" y2="566" marker-end="url(#arrow)"/>
+<path class="arr" d="M538 566 L668 566 L668 517" marker-end="url(#arrow)"/>
+<text class="ts plabel" x="676" y="545" dominant-baseline="central">Restarts the app</text>
+
+<g class="gray">
+<rect x="812" y="136" width="128" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="876" y="154" text-anchor="middle" dominant-baseline="central">GitHub Pages</text>
+<text class="ts" x="876" y="174" text-anchor="middle" dominant-baseline="central">Tagline JSON</text>
+<text class="ts" x="876" y="192" text-anchor="middle" dominant-baseline="central">/random 302s here</text>
+</g>
+<g class="gray">
+<rect x="812" y="214" width="128" height="42" rx="8" stroke-width="0.5"/>
+<text class="th" x="876" y="225" text-anchor="middle" dominant-baseline="central">LRCLIB</text>
+<text class="ts" x="876" y="245" text-anchor="middle" dominant-baseline="central">Lyrics API</text>
+</g>
+<g class="gray opt">
+<rect x="812" y="264" width="128" height="42" rx="8"/>
+<text class="th" x="876" y="275" text-anchor="middle" dominant-baseline="central">Spotify</text>
+<text class="ts" x="876" y="295" text-anchor="middle" dominant-baseline="central">Optional album art</text>
+</g>
+<line class="arr" x1="766" y1="172" x2="809" y2="172" marker-end="url(#arrow)"/>
+<line class="arr" x1="766" y1="235" x2="809" y2="235" marker-end="url(#arrow)"/>
+<line class="arr dash" x1="766" y1="285" x2="809" y2="285" marker-end="url(#arrow)"/>
+
+<rect class="gray" x="200" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="222" y="658" dominant-baseline="central">Outside the server</text>
+<rect class="teal" x="360" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="382" y="658" dominant-baseline="central">Runs on the server</text>
+<rect class="coral" x="520" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="542" y="658" dominant-baseline="central">No firewall rule</text>
+<rect class="frame" x="660" y="651" width="14" height="14" rx="3" stroke-dasharray="3 2" style="stroke-width:1"/>
+<text class="ts label" x="682" y="658" dominant-baseline="central">Optional</text>
+</svg>

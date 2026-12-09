@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Hood · siena.codes</title>
+<meta name="description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and four apps.">
+<meta property="og:title" content="Under the Hood · siena.codes">
+<meta property="og:description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and four apps.">
+<meta property="og:url" content="https://siena.codes/under-the-hood.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siena.codes/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The siena.codes wordmark on a starry blue sky, with the tagline: your portal to the siena.codes web">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://siena.codes/under-the-hood.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="y2k.css">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/under-the-hood.css">
+<script src="y2k.js" defer></script>
+</head>
+<body class="y2k-sky">
+<a class="y2k-skip" href="#hood">Skip to the diagram</a>
+
+<div class="page">
+  <header class="y2k-masthead">
+    <div class="y2k-logo-row">
+      <p class="y2k-wordmark"><a href="/"><span class="y2k-spark" aria-hidden="true"></span>siena<span class="y2k-wordmark-dot">.</span>codes<span class="y2k-spark y2k-spark-2" aria-hidden="true"></span></a></p>
+      <span class="y2k-blinkie" role="img" aria-label="server"><i>s</i><i>e</i><i>r</i><i>v</i><i>e</i><i>r</i></span>
+      <p class="y2k-tagline">what happens after you <b>click</b></p>
+    </div>
+
+    <nav class="y2k-tabs" aria-label="Portal">
+      <a href="/" class="y2k-tab">Portal</a>
+      <a href="html-for-newbies.html" class="y2k-tab">HTML for Newbies</a>
+      <a href="svg-anatomy.html" class="y2k-tab">SVG Anatomy</a>
+      <a href="under-the-hood.html" class="y2k-tab" aria-current="page">Under the Hood</a>
+      <a href="https://sienaguerrero.com" class="y2k-tab">sienaguerrero.com</a>
+    </nav>
+  </header>
+
+  <main class="hood" id="hood">
+    <section class="y2k-window" aria-labelledby="hood-h">
+      <div class="y2k-titlebar">
+        <h1 class="y2k-titlebar-title" id="hood-h">Under the Hood</h1>
+        <div class="y2k-winbtns">
+          <a class="y2k-winbtn" href="/" aria-label="Back to the portal">&times;</a>
+        </div>
+      </div>
+      <div class="y2k-window-body">
+        <p>Most of siena.codes is plain pages on GitHub Pages. Four things need a real server: the taglines API, Groover, the dictionary, and the hit counter on the portal. They share one small server named bondi.</p>
+        <div class="hood-scroll" tabindex="0" role="region" aria-label="Server diagram">
+          <picture>
+            <source media="(max-width: 560px)" srcset="img/server-diagram-mobile.svg" width="400" height="830">
+            <img class="hood-diagram" src="img/server-diagram.svg" width="960" height="684" alt="A diagram. Visitors look up a hostname at DNS, then reach one small shared server through a firewall that opens ports 443, 80 and 22 and closes the rest. On the server, Caddy routes four hostnames, api.notafriendof.siena.codes, groover.siena.codes, palabra.siena.codes and counter.siena.codes, to four apps: housewives-taglines, Groover, diccionario and the hit counter. GitHub Actions deploys over SSH and restarts the app. Taglines redirects to GitHub Pages, and Groover calls LRCLIB and, optionally, Spotify.">
+          </picture>
+        </div>
+        <ol>
+          <li>Your browser asks DNS where a hostname lives, and DNS points it at bondi.</li>
+          <li>A firewall lets in three ports: 443 for you, 80 for Let's Encrypt, and 22 for deploys. Everything else is closed.</li>
+          <li>Caddy keeps the HTTPS certificates and hands each hostname to its own app.</li>
+          <li>Each app runs as its own service, so one can restart without touching the others.</li>
+          <li>When I push to GitHub, a deploy copies the new code over SSH and restarts that one app.</li>
+        </ol>
+        <p class="small">Some details are left out on purpose.</p>
+      </div>
+      <div class="y2k-statusbar">
+        <span class="y2k-statusbar-pane">Done</span>
+        <span class="y2k-statusbar-pane">4 apps, 1 server</span>
+        <span class="y2k-statusbar-grip" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="small center">Back to the <a href="/">siena.codes portal</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
