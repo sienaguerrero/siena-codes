@@ -2,3 +2,7 @@
 .hood-diagram { display: block; width: 100%; min-width: 640px; height: auto; }
 .hood ol { margin: 0 0 10px; padding-left: 22px; }
 .hood li { margin-bottom: 4px; }
+
+@media (max-width: 560px) {
+  .hood-diagram { min-width: 0; }
+}

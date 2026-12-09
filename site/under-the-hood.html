@@ -52,7 +52,10 @@
       <div class="y2k-window-body">
         <p>Most of siena.codes is plain pages on GitHub Pages. Four things need a real server: the taglines API, Groover, the dictionary, and the hit counter on the portal. They share one small server named bondi.</p>
         <div class="hood-scroll" tabindex="0" role="region" aria-label="Server diagram">
-          <img class="hood-diagram" src="img/server-diagram.svg" width="960" height="684" alt="A diagram. Visitors look up a hostname at DNS, then reach one small shared server through a firewall that opens ports 443, 80 and 22 and closes the rest. On the server, Caddy routes four hostnames, api.notafriendof.siena.codes, groover.siena.codes, palabra.siena.codes and counter.siena.codes, to four apps: housewives-taglines, Groover, diccionario and the hit counter. GitHub Actions deploys over SSH and restarts the app. Taglines redirects to GitHub Pages, and Groover calls LRCLIB and, optionally, Spotify.">
+          <picture>
+            <source media="(max-width: 560px)" srcset="img/server-diagram-mobile.svg" width="400" height="830">
+            <img class="hood-diagram" src="img/server-diagram.svg" width="960" height="684" alt="A diagram. Visitors look up a hostname at DNS, then reach one small shared server through a firewall that opens ports 443, 80 and 22 and closes the rest. On the server, Caddy routes four hostnames, api.notafriendof.siena.codes, groover.siena.codes, palabra.siena.codes and counter.siena.codes, to four apps: housewives-taglines, Groover, diccionario and the hit counter. GitHub Actions deploys over SSH and restarts the app. Taglines redirects to GitHub Pages, and Groover calls LRCLIB and, optionally, Spotify.">
+          </picture>
         </div>
         <ol>
           <li>Your browser asks DNS where a hostname lives, and DNS points it at bondi.</li>
