@@ -71,4 +71,13 @@ const SITES = [
     tags: "y2k css html components library view source copy",
     button: "y2k-b88 y2k-b88-ink",
   },
+  {
+    sub: "jellyworld",
+    title: "Jelly World",
+    blurb: "Every Neopets daily as one click, with checkmarks that clear at NST midnight.",
+    channel: "Games",
+    opened: "12.08.2026",
+    tags: "neopets dailies nst freebies negg jelly world games",
+    button: "y2k-b88 y2k-b88-lime",
+  },
 ];
