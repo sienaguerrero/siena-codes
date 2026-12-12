@@ -20,7 +20,7 @@ const SITES = [
   {
     sub: "88x31",
     title: "88x31 button maker",
-    blurb: "Make a Y2K-style 88x31 web button and save it as a PNG or GIF.",
+    blurb: "Make ur own Y2K-style 88x31 web button and save it as a PNG or GIF!",
     channel: "Arts & Crafts",
     opened: "11.08.2026",
     tags: "button badge 88x31 maker png gif y2k webring",
@@ -29,7 +29,7 @@ const SITES = [
   {
     sub: "quarterinch",
     title: "The Geometry of Cloth",
-    blurb: "Quilt history and the math inside the blocks, plus a planner for cut sizes and yardage.",
+    blurb: "Silly lil vibe-shell fram, but with quilt history and the math inside the site logic. Mainly a pet project to help me get back into quilting... includes a planner for cut sizes and yardage!",
     channel: "Arts & Crafts",
     opened: "10.30.2026",
     tags: "quilt quilting sewing math symmetry wallpaper groups yardage",
@@ -38,11 +38,20 @@ const SITES = [
   {
     sub: "sixstrand",
     title: "Thread Match",
-    blurb: "Snap a photo of fabric, tap a spot, and get the closest DMC embroidery floss.",
+    blurb: "Snap and get ur floss color! Take a photo of fabric, tap a spot, and get the closest DMC embroidery floss.",
     channel: "Arts & Crafts",
     opened: "11.13.2026",
     tags: "embroidery floss thread dmc color match fabric cross stitch sewing",
     button: "y2k-b88 y2k-b88-floss",
+  },
+  {
+    sub: "groover",
+    title: "Groover",
+    blurb: "A 2019 lyrics-based song recommender, brought back with its original model!",
+    channel: "Music",
+    opened: "11.05.2026",
+    tags: "music lyrics recommender doc2vec machine learning 2019 songs",
+    button: "y2k-b88 y2k-b88-groove",
   },
   {
     sub: "austral",
@@ -54,18 +63,9 @@ const SITES = [
     button: "y2k-b88 y2k-b88-ice",
   },
   {
-    sub: "groover",
-    title: "Groover",
-    blurb: "A 2019 lyrics-based song recommender, brought back with its original model.",
-    channel: "Music",
-    opened: "11.05.2026",
-    tags: "music lyrics recommender doc2vec machine learning 2019 songs",
-    button: "y2k-b88 y2k-b88-groove",
-  },
-  {
     sub: "viewsource",
     title: "View Source",
-    blurb: "Every Y2K piece behind these sites, with its markup and CSS ready to copy.",
+    blurb: "Every Y2K \"piece\" of Y2K behind these sites, with its markup and CSS ready to copy. ;)",
     channel: "Web Design",
     opened: "12.06.2026",
     tags: "y2k css html components library view source copy",
@@ -74,7 +74,7 @@ const SITES = [
   {
     sub: "jellyworld",
     title: "Jelly World",
-    blurb: "Every Neopets daily as one click, with checkmarks that clear at NST midnight.",
+    blurb: "Every Neopets daily as one click, with checkmarks that clear at NST midnight. I built this to make my own life easier, but I hope it helps other Neopians too! (I also have a few other Neopets freebies on this site.)",
     channel: "Games",
     opened: "12.08.2026",
     tags: "neopets dailies nst freebies negg jelly world games",

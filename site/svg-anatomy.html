@@ -60,12 +60,12 @@
     <main class="col mid" id="lessons">
       <section class="y2k-box intro" aria-labelledby="intro-h">
         <h1 class="y2k-bar" id="intro-h">SVG Anatomy</h1>
-        <p>Look at this page's browser tab. The little star is <code>favicon.svg</code>, and it isn't a photo of a star. It's 225 characters of text telling the browser what to draw. This page takes that file apart, one piece at a time.</p>
+        <p>I love SVGs! Why? Look at this page's browser tab... The little star is <code>favicon.svg</code>, and it isn't a photo of a star (shocker!), it's 225 characters of text that tells ur browser what to draw. I added this page to explain how my build takes that file apart, one piece at a time.</p>
       </section>
 
       <section class="y2k-box lesson" id="whole" aria-labelledby="p1">
         <h2 class="y2k-bar" id="p1">1. The whole file</h2>
-        <p>Here is the picture, and under it every character of the file. The real file is one long line. I added line breaks so it's easier to read, and the browser doesn't care either way.</p>
+        <p>Here is the picture, in all its high rez glory! And, under it, every character of the file. The real file is one long line... so I added line breaks so it's easier to read. The browser doesn't care either way. ;)</p>
         <div class="demo" id="whole-demo"><img src="favicon.svg" width="160" height="160" alt="A pale yellow four-point star with a white dot in its center, on a dark teal rounded square"></div>
 <pre id="whole-source"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
   &lt;rect width="32" height="32" rx="6" fill="#05506e"/&gt;
@@ -81,14 +81,14 @@
 <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" ...&gt;
   ...
 &lt;/svg&gt;</code></pre>
-        <p><code>xmlns</code> looks like a link, but nothing gets downloaded. It's a name tag that says "these tags are SVG tags." A file on its own needs it, or the browser shows nothing. SVG pasted straight into an HTML page can leave it off.</p>
+        <p><code>xmlns</code> looks like a link, but nothing gets downloaded. It's a name tag that says "these tags are SVG tags." A file needs it, or the browser shows nothing. SVG pasted straight into an HTML page can leave it off!</p>
       </section>
 
       <section class="y2k-box lesson" id="grid" aria-labelledby="p3">
         <h2 class="y2k-bar" id="p3">3. The grid</h2>
-        <p><code>viewBox</code> lays out graph paper for the drawing. The four numbers are where the paper starts (left, then top) and how big it is (width, then height). This one starts at 0, 0 and is 32 squares each way. Down is the positive direction, so 0, 0 is the top left corner.</p>
+        <p><code>viewBox</code> lays out graph paper for the drawing. The four numbers include where the paper starts (left, then top) and how big it is (width, then height). This one starts at 0, 0 and is 32 squares each way. Down is the positive direction, so 0, 0 is the top left corner.</p>
 <pre><code>viewBox="0 0 32 32"</code></pre>
-        <p>Those 32 squares aren't pixels. The browser stretches the paper to fit whatever space it's given, which is why the same file stays sharp at every size.</p>
+        <p>Those 32 squares aren't pixels... The browser stretches the paper to fit whatever space it's given, which is why the same file stays sharp at every size.</p>
         <div class="demo" id="grid-demo">
           <img src="favicon.svg" width="16" height="16" alt="The star icon at 16 pixels">
           <img src="favicon.svg" width="32" height="32" alt="The star icon at 32 pixels">
@@ -99,7 +99,7 @@
 
       <section class="y2k-box lesson" id="shapes" aria-labelledby="p4">
         <h2 class="y2k-bar" id="p4">4. Shapes</h2>
-        <p>Simple shapes get their own tags, and their attributes are measurements on the graph paper. The background is a rectangle as big as the whole paper. <code>rx</code> rounds its corners with a radius of 6 squares. It has no <code>x</code> or <code>y</code>, so it starts at 0, 0.</p>
+        <p>Simple shapes also get their own tags, and their attributes are measurements on the graph paper. The background is a rectangle that's as big as the whole paper. <code>rx</code> rounds its corners with a radius of 6 squares. It has no <code>x</code> or <code>y</code>, so it starts at 0, 0.</p>
 <pre><code>&lt;rect width="32" height="32" rx="6" fill="#05506e"/&gt;</code></pre>
         <p>The dot is a circle. <code>cx</code> and <code>cy</code> put its center at 16, 16, the middle of the paper. <code>r</code> is its radius. Half squares are fine.</p>
 <pre><code>&lt;circle cx="16" cy="16" r="2.5" fill="#fff"/&gt;</code></pre>
@@ -125,14 +125,14 @@
 
       <section class="y2k-box lesson" id="paint" aria-labelledby="p6">
         <h2 class="y2k-bar" id="p6">6. Paint order</h2>
-        <p><code>fill</code> is the color poured inside a shape. Leave it off and you get black.</p>
-        <p>There are no layers to arrange. The browser paints each line of the file in order, so whatever comes later lands on top. The rectangle is first, which makes it the background. Move it to the end and it covers the star and the dot. Try it.</p>
+        <p><code>fill</code> is the color poured inside a shape. Leave it off, and you get black.</p>
+        <p>There are no layers to arrange. The browser paints each line of the file in order, so whatever comes later lands on top. The rectangle is first, which makes it the background. Move it to the end and it covers the star and the dot. Try it out!</p>
       </section>
     </main>
   </div>
 
   <footer class="footer">
-    <p class="small center">Back to the <a href="/">siena.codes portal</a>.</p>
+    <p class="small center">Back to the <a href="/">siena.codes portal</a>!!</p>
   </footer>
 </div>
 </body>
