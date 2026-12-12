@@ -1,12 +1,29 @@
-.webmaster { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.webmaster {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 6px 4px 14px;
+}
 .webmaster img {
+  height: 133px;
+  object-fit: cover;
+  object-position: top;
   image-rendering: pixelated;
-  flex: none;
   background: var(--foam);
   border: 1px solid var(--cyan);
-  padding: 4px 6px;
+  padding: 4px 6px 0;
 }
-.webmaster p { margin: 0 0 6px; }
+.webmaster p { margin: 0; }
+.webmaster-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  border-top: 1px dotted var(--cyan);
+  padding-top: 10px;
+}
 
 .y2k-construction { margin-bottom: 10px; }
 
