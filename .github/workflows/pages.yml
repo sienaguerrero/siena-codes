@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
 
 jobs:
   build:
@@ -22,6 +24,16 @@ jobs:
       - run: script/fetch-y2k
         env:
           Y2K_UI_DIR: .y2k-ui
+      - uses: actions/checkout@v7
+        with:
+          repository: sienaguerrero/siena-dollz
+          ssh-key: ${{ secrets.SIENA_DOLLZ_DEPLOY_KEY }}
+          path: .siena-dollz
+          sparse-checkout: siena-easydoll/portal
+          persist-credentials: false
+      - run: script/fetch-webmaster
+        env:
+          SIENA_DOLLZ_DIR: .siena-dollz
       - run: mkdir _site && cp -R site/. _site/
       - uses: actions/upload-pages-artifact@v5
         with:
