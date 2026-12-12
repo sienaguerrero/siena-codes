@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "siena-codes-portal",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-c",
+        "import http.server as h, functools as f\nclass H(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('127.0.0.1', 4220), f.partial(H, directory='/Users/sienaguerrero/Github/siena-codes/site')).serve_forever()"
+      ],
+      "port": 4220
+    }
+  ]
+}
