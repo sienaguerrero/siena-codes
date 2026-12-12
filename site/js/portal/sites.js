@@ -29,7 +29,7 @@ const SITES = [
   {
     sub: "quarterinch",
     title: "The Geometry of Cloth",
-    blurb: "Silly lil vibe-shell fram, but with quilt history and the math inside the site logic. Mainly a pet project to help me get back into quilting... includes a planner for cut sizes and yardage!",
+    blurb: "Silly lil vibe-shell frame, but with quilt history and the math inside the site logic. Mainly a pet project to help me get back into quilting... includes a planner for cut sizes and yardage!",
     channel: "Arts & Crafts",
     opened: "10.30.2026",
     tags: "quilt quilting sewing math symmetry wallpaper groups yardage",
