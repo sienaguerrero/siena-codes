@@ -1,6 +1,7 @@
 .channels { list-style: none; padding: 0; margin: 0 0 10px; }
 .channels button {
   all: unset;
+  box-sizing: border-box;
   display: block;
   width: 100%;
   cursor: pointer;
@@ -22,7 +23,7 @@
   text-decoration-color: var(--cyan);
 }
 .channels button.on { font-weight: bold; color: var(--ink); text-decoration: none; background: var(--foam); }
-.count { display: inline-block; color: var(--mute); font-weight: normal; }
+.count { display: inline-block; white-space: pre; color: var(--mute); font-weight: normal; }
 
 .clock { display: block; margin: 6px 10px 2px; padding: 4px 0; }
 

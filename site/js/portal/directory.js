@@ -24,12 +24,12 @@ function renderSites() {
 
 function renderChannels() {
   const ul = $("#channels");
-  ul.querySelector(".count").textContent = `(${SITES.length})`;
+  ul.querySelector(".count").textContent = ` (${SITES.length})`;
   const names = [...new Set(SITES.map((s) => s.channel))];
   for (const name of names) {
     const n = SITES.filter((s) => s.channel === name).length;
     const li = document.createElement("li");
-    li.innerHTML = `<button type="button" data-channel="${name}">${name} <span class="count">(${n})</span></button>`;
+    li.innerHTML = `<button type="button" data-channel="${name}">${name}<span class="count"> (${n})</span></button>`;
     ul.append(li);
   }
   ul.addEventListener("click", (e) => {
