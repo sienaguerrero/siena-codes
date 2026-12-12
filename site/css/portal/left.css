@@ -23,7 +23,7 @@
   text-decoration-color: var(--cyan);
 }
 .channels button.on { font-weight: bold; color: var(--ink); text-decoration: none; background: var(--foam); }
-.count { display: inline-block; color: var(--mute); font-weight: normal; }
+.count { display: inline-block; white-space: pre; color: var(--mute); font-weight: normal; }
 
 .clock { display: block; margin: 6px 10px 2px; padding: 4px 0; }
 
