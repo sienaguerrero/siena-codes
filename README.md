@@ -20,6 +20,18 @@ script/fetch-y2k v0.3.0
 
 The Pages workflow reads y2k-ui with a read-only deploy key, stored as the `Y2K_UI_DEPLOY_KEY` Actions secret. The build stops if the download fails or the tag no longer points to the pinned commit. Release tags never move. A fix gets a new tag.
 
+## Webmaster doll
+
+The doll in the Webmaster box is `site/img/webmaster.png`. It is built in siena-dollz, a private repo, and ignored by Git here. Every Pages build downloads the copy on that repo's `main`, so the portal shows a new doll with no change in this repo. The workflow also runs once a day, at 09:17 UTC, so a doll that lands on siena-dollz `main` is live within a day.
+
+Download it after cloning, and again to see a newer doll locally. This uses your own GitHub login:
+
+```bash
+script/fetch-webmaster
+```
+
+The Pages workflow reads siena-dollz with a read-only deploy key, stored as the `SIENA_DOLLZ_DEPLOY_KEY` Actions secret. The build stops if the download fails or the doll is not 32 by 125, the size the pages and the HTML for Newbies lesson state.
+
 ## Where things live
 
 - `site/css/shared.css`: the page width, the column grid, the footer, and the small text helpers. Every page links it first.
@@ -36,7 +48,7 @@ Add an entry to `SITES` in `site/js/portal/sites.js` and a line to the What's Ne
 
 ## Run locally
 
-Run `script/fetch-y2k` first, then:
+Run `script/fetch-y2k` and `script/fetch-webmaster` first, then:
 
 ```bash
 python3 -m http.server 4220 --directory site

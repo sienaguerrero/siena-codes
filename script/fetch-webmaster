@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+here="$(cd "$(dirname "$0")/.." && pwd)"
+remote="${SIENA_DOLLZ_REMOTE:-https://github.com/sienaguerrero/siena-dollz.git}"
+path="siena-easydoll/portal/webmaster.png"
+out="$here/site/img/webmaster.png"
+tmp=""
+trap 'if [ -n "$tmp" ]; then rm -rf "$tmp"; fi' EXIT
+
+fail() {
+  echo "fetch-webmaster: $1" >&2
+  exit 1
+}
+
+if [ -n "${SIENA_DOLLZ_DIR:-}" ]; then
+  src="$SIENA_DOLLZ_DIR"
+else
+  tmp="$(mktemp -d)"
+  src="$tmp"
+  git clone --quiet --depth 1 --no-checkout --filter=blob:none "$remote" "$src"
+fi
+
+got="$(git -C "$src" rev-parse HEAD)"
+git -C "$src" cat-file -e "HEAD:$path" || fail "siena-dollz $got has no $path"
+git -C "$src" show "HEAD:$path" > "$out.new"
+
+size="$(od -An -tu1 -j16 -N8 "$out.new" | tr -s ' ' | sed 's/^ //;s/ $//')"
+if [ "$size" != "0 0 0 32 0 0 0 125" ]; then
+  rm -f "$out.new"
+  fail "the doll is not 32 by 125, the size the pages and the HTML for Newbies lesson state"
+fi
+
+mv "$out.new" "$out"
+echo "webmaster doll from siena-dollz $got"
