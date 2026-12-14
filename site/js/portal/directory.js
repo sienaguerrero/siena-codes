@@ -1,4 +1,7 @@
+const PAGE_SIZE = 5;
 let channel = "all";
+let matches = [];
+let page = 0;
 
 function renderSites() {
   const list = $("#sites");
@@ -43,17 +46,42 @@ function renderChannels() {
 
 function filter() {
   const words = $("#q").value.toLowerCase().split(/\s+/).filter(Boolean);
-  let shown = 0;
-  document.querySelectorAll(".site").forEach((li) => {
-    const ok =
+  matches = [...document.querySelectorAll(".site")].filter(
+    (li) =>
       (channel === "all" || li.dataset.channel === channel) &&
-      words.every((w) => li.dataset.text.includes(w));
-    li.hidden = !ok;
-    if (ok) shown++;
-  });
+      words.every((w) => li.dataset.text.includes(w))
+  );
+  const shown = matches.length;
+  $("#sites").style.minHeight = "";
+  showPage(0);
   $("#empty").hidden = shown > 0;
   const filtered = shown !== SITES.length;
   $("#result-note").textContent = filtered ? `${shown} of ${SITES.length} sites` : `${SITES.length} sites`;
+}
+
+function showPage(n) {
+  page = n;
+  const first = page * PAGE_SIZE;
+  const onPage = matches.slice(first, first + PAGE_SIZE);
+  document.querySelectorAll(".site").forEach((li) => (li.hidden = !onPage.includes(li)));
+  $("#pager").hidden = matches.length <= PAGE_SIZE;
+  $("#pager-note").textContent = `${first + 1} to ${first + onPage.length} of ${matches.length}`;
+  $("#pager-back").setAttribute("aria-disabled", page === 0);
+  $("#pager-next").setAttribute("aria-disabled", first + PAGE_SIZE >= matches.length);
+}
+
+function wirePager() {
+  $("#pager").addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.getAttribute("aria-disabled") === "true") return;
+    $("#sites").style.minHeight = `${$("#sites").offsetHeight}px`;
+    showPage(page + (btn.id === "pager-next" ? 1 : -1));
+    const directory = $("#directory");
+    if (directory.getBoundingClientRect().top < 0) {
+      directory.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  });
+  addEventListener("resize", () => ($("#sites").style.minHeight = ""));
 }
 
 function wireSearch() {

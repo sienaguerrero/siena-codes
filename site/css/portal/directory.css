@@ -16,6 +16,10 @@
 .meta .y2k-chip { margin-right: 4px; }
 .visit { align-self: center; }
 
+#directory .pager { gap: 8px; margin: 0; padding: 5px 6px; }
+.pager[hidden] { display: none; }
+.pager p { margin: 0; }
+
 .empty { margin: 8px 10px 14px; }
 .linkish {
   all: unset;
