@@ -27,9 +27,9 @@
 
 .clock { display: block; margin: 6px 10px 2px; padding: 4px 0; }
 
-.ring { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.ring { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 
-.cursor-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+.cursor-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
 @media (hover: none), (pointer: coarse) { .cursor-box { display: none; } }
 
 .trail {
