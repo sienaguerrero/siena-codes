@@ -4,3 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "saturday"
+      time: "06:00"
+      timezone: "America/Los_Angeles"
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        exclude-patterns: ["actions/deploy-pages"]
+        update-types: ["minor", "patch"]
