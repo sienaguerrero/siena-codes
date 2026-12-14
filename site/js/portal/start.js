@@ -1,6 +1,7 @@
 renderSites();
 renderChannels();
 wireSearch();
+wirePager();
 wireRing();
 filter();
 wireCursor();
