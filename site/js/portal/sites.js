@@ -80,4 +80,13 @@ const SITES = [
     tags: "neopets dailies nst freebies negg jelly world games",
     button: "y2k-b88 y2k-b88-lime",
   },
+  {
+    sub: "chromed",
+    title: "chromed",
+    blurb: "Type a name, get it as a Y2K chrome logo, and copy the HTML and CSS!",
+    channel: "Web Design",
+    opened: "12.12.2026",
+    tags: "chrome logo maker text wordmark y2k html css shine",
+    button: "y2k-b88 y2k-b88-hot",
+  },
 ];
