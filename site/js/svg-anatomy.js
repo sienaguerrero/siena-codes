@@ -105,8 +105,10 @@
     const outline = svgEl("g", { "pointer-events": "none" });
     pic.append(paper, outline);
 
-    const readout = el("div", { class: "readout", "aria-live": "polite" },
+    const readout = el("div", { "aria-live": "polite" },
       el("p", {}, "Pick a line of the file, or a shape in the picture, to see what it does."));
+    const sizers = [root, ...kids].map((k) => el("div", { class: "readout-sizer", "aria-hidden": "true" }, ...describe(k)));
+    const panel = el("div", { class: "readout readout-steady" }, ...sizers, readout);
     const lines = [sourceLine(root, "root", "", ">"), ...kids.map((k, i) => sourceLine(k, String(i), "  ", "/>"))];
     const code = el("code", {}, ...lines, el("span", { class: "src-end" }, `</${root.localName}>`));
 
@@ -132,7 +134,7 @@
     lines.forEach((b) => ["click", "mouseenter", "focus"].forEach((ev) => b.addEventListener(ev, () => select(b.dataset.key))));
     shapes.forEach((s, i) => ["click", "mouseenter"].forEach((ev) => s.addEventListener(ev, () => select(String(i)))));
 
-    demo.replaceChildren(pic, readout);
+    demo.replaceChildren(pic, panel);
     pre.replaceChildren(code);
   };
 
@@ -142,7 +144,12 @@
     const pic = picture(root, vb, 224, [...root.children], "The star icon with graph paper drawn over it");
     const dot = svgEl("circle", { r: vb.w / 50, fill: HOT, stroke: "#fff", "stroke-width": vb.w / 160, visibility: "hidden", "pointer-events": "none" });
     pic.append(grid(vb), dot);
-    const out = el("div", { class: "readout" }, el("p", {}, "Move over the picture to read the graph paper."));
+    const reading = (x, y) => [
+      el("h3", {}, `${x}, ${y}`),
+      el("p", {}, `${x - vb.x} from the left edge and ${y - vb.y} down from the top.`),
+    ];
+    const out = el("div", {}, el("p", {}, "Move over the picture to read the graph paper."));
+    const sizer = el("div", { class: "readout-sizer", "aria-hidden": "true" }, ...reading(vb.x + vb.w, vb.y + vb.h));
     const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
     const read = (e) => {
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(pic.getScreenCTM().inverse());
@@ -151,13 +158,11 @@
       dot.setAttribute("cx", x);
       dot.setAttribute("cy", y);
       dot.setAttribute("visibility", "visible");
-      out.replaceChildren(
-        el("h3", {}, `${x}, ${y}`),
-        el("p", {}, `${x - vb.x} from the left edge and ${y - vb.y} down from the top.`));
+      out.replaceChildren(...reading(x, y));
     };
     pic.addEventListener("pointermove", read);
     pic.addEventListener("pointerdown", read);
-    sizes.before(el("div", { class: "demo" }, pic, out));
+    sizes.before(el("div", { class: "demo" }, pic, el("div", { class: "readout readout-steady" }, sizer, out)));
   };
 
   const parsePath = (d) => {

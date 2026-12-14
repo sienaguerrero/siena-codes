@@ -17,6 +17,9 @@
   background: var(--paper);
   border: 1px solid var(--silver-lo);
 }
+.readout-steady { display: grid; align-items: start; }
+.readout-steady > div { grid-area: 1 / 1; min-width: 0; }
+.readout-sizer { visibility: hidden; }
 .readout h3 { margin: 0 0 4px; font: bold 14px var(--y2k-font-mono); }
 .readout p { margin: 0 0 6px; }
 .readout dl { margin: 0; }
