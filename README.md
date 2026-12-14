@@ -54,6 +54,12 @@ Run `script/fetch-y2k` and `script/fetch-webmaster` first, then:
 python3 -m http.server 4220 --directory site
 ```
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 site --port 4220
+```
+
 ## Hit counter server
 
 `counter/` is a small Roda app behind the Today, Total and #Viewing strip in the portal's footer. It runs at `counter.siena.codes` on the shared droplet, not on Pages. It has one route, `POST /hits`, which counts the visitor and answers with the three numbers. It sets no cookies and stores no addresses, only one count per day. `counter/deploy/README.md` covers setup and what each number means. Until the server is live the strip shows dashes.
