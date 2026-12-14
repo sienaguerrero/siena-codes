@@ -3,3 +3,8 @@
 #whatsnew { margin: 10px 0; }
 #whatsnew b { color: #fff; }
 #whatsnew .new-tag { margin-right: .8em; }
+#whatsnew .whatsnew-aside { white-space: nowrap; }
+@media (min-width: 360px) {
+  #whatsnew li { display: flex; align-items: flex-start; padding: 0 14px; text-indent: 0; }
+  #whatsnew b, #whatsnew .new-tag { flex: none; }
+}
