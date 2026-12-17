@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="772" viewBox="0 0 960 772" role="img">
 <title>How the siena.codes apps are served</title>
-<desc>Visitors look up a hostname and reach one small shared server over HTTPS. A firewall lets in 443 for visitors, 80 for Let's Encrypt and 22 for deploys, and drops everything else. Caddy holds the HTTPS certificates and routes each of four hostnames to its own app: the housewives-taglines API, Groover, diccionario and the portal hit counter. Each app runs as its own service. A push to GitHub runs a deploy that copies the new code over SSH and restarts that app. The taglines API redirects /random to tagline JSON on GitHub Pages, and Groover calls LRCLIB for lyrics and, optionally, Spotify for album art.</desc>
+<desc>Visitors look up a hostname and reach one small shared server over HTTPS. A firewall lets in 443 for visitors, 80 for Let's Encrypt and 22 for deploys, and drops everything else. Caddy holds the HTTPS certificates and routes each of five hostnames to its own app: the housewives-taglines API, Groover, diccionario, the portal hit counter and partyrock. Each app runs as its own service. A push to GitHub runs a deploy that copies the new code over SSH and restarts that app. The taglines API redirects /random to tagline JSON on GitHub Pages, and Groover calls LRCLIB for lyrics and, optionally, Spotify for album art.</desc>
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 .th { font-size: 14px; font-weight: 500; }
@@ -33,7 +33,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <g class="gray">
 <rect x="20" y="150" width="170" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="105" y="168" text-anchor="middle" dominant-baseline="central">Visitors</text>
-<text class="ts" x="105" y="188" text-anchor="middle" dominant-baseline="central">HTTPS to 4 hostnames</text>
+<text class="ts" x="105" y="188" text-anchor="middle" dominant-baseline="central">HTTPS to 5 hostnames</text>
 </g>
 <g class="gray">
 <rect x="20" y="240" width="170" height="56" rx="8" stroke-width="0.5"/>
@@ -41,15 +41,15 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="ts" x="105" y="278" text-anchor="middle" dominant-baseline="central">Checks port 80</text>
 </g>
 <g class="gray">
-<rect x="20" y="538" width="170" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="105" y="556" text-anchor="middle" dominant-baseline="central">GitHub Actions</text>
-<text class="ts" x="105" y="576" text-anchor="middle" dominant-baseline="central">Deploys on push</text>
+<rect x="20" y="626" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="644" text-anchor="middle" dominant-baseline="central">GitHub Actions</text>
+<text class="ts" x="105" y="664" text-anchor="middle" dominant-baseline="central">Deploys on push</text>
 </g>
 <line class="arr" x1="105" y1="148" x2="105" y2="111" marker-end="url(#arrow)"/>
 <text class="ts label" x="113" y="129" dominant-baseline="central">Looks up</text>
 
 <text class="ts label" x="246" y="108" text-anchor="middle" dominant-baseline="central">Firewall</text>
-<rect class="frame" x="210" y="122" width="72" height="486" rx="10" stroke-dasharray="4 4"/>
+<rect class="frame" x="210" y="122" width="72" height="574" rx="10" stroke-dasharray="4 4"/>
 <g class="gray">
 <rect x="218" y="150" width="56" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="246" y="168" text-anchor="middle" dominant-baseline="central">443</text>
@@ -66,24 +66,24 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="ts" x="246" y="427" text-anchor="middle" dominant-baseline="central">Closed</text>
 </g>
 <g class="gray">
-<rect x="218" y="538" width="56" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="246" y="556" text-anchor="middle" dominant-baseline="central">22</text>
-<text class="ts" x="246" y="576" text-anchor="middle" dominant-baseline="central">SSH</text>
+<rect x="218" y="626" width="56" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="246" y="644" text-anchor="middle" dominant-baseline="central">22</text>
+<text class="ts" x="246" y="664" text-anchor="middle" dominant-baseline="central">SSH</text>
 </g>
 <line class="arr" x1="192" y1="178" x2="215" y2="178" marker-end="url(#arrow)"/>
 <line class="arr" x1="192" y1="268" x2="215" y2="268" marker-end="url(#arrow)"/>
-<line class="arr" x1="192" y1="566" x2="215" y2="566" marker-end="url(#arrow)"/>
+<line class="arr" x1="192" y1="654" x2="215" y2="654" marker-end="url(#arrow)"/>
 
 <g class="purple">
-<rect x="302" y="40" width="490" height="582" rx="20" stroke-width="0.5"/>
+<rect x="302" y="40" width="490" height="670" rx="20" stroke-width="0.5"/>
 <text class="th" x="320" y="66" dominant-baseline="central">bondi</text>
 <text class="ts" x="320" y="86" dominant-baseline="central">One small shared server</text>
 </g>
 
 <g class="teal">
-<rect x="320" y="122" width="216" height="392" rx="8" stroke-width="0.5"/>
-<text class="th" x="428" y="476" text-anchor="middle" dominant-baseline="central">Caddy on 80 and 443</text>
-<text class="ts" x="428" y="496" text-anchor="middle" dominant-baseline="central">HTTPS certs, routes by hostname</text>
+<rect x="320" y="122" width="216" height="480" rx="8" stroke-width="0.5"/>
+<text class="th" x="428" y="564" text-anchor="middle" dominant-baseline="central">Caddy on 80 and 443</text>
+<text class="ts" x="428" y="584" text-anchor="middle" dominant-baseline="central">HTTPS certs, routes by hostname</text>
 </g>
 <g class="chip">
 <rect x="344" y="156" width="180" height="32" rx="6" stroke-width="0.5"/>
@@ -94,12 +94,14 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="ts" x="434" y="348" text-anchor="middle" dominant-baseline="central">palabra.siena.codes</text>
 <rect x="344" y="420" width="180" height="32" rx="6" stroke-width="0.5"/>
 <text class="ts" x="434" y="436" text-anchor="middle" dominant-baseline="central">counter.siena.codes</text>
+<rect x="344" y="508" width="180" height="32" rx="6" stroke-width="0.5"/>
+<text class="ts" x="434" y="524" text-anchor="middle" dominant-baseline="central">partyrock.siena.codes</text>
 </g>
 <line class="arr" x1="278" y1="178" x2="317" y2="178" marker-end="url(#arrow)"/>
 <line class="arr" x1="278" y1="268" x2="317" y2="268" marker-end="url(#arrow)"/>
 
-<rect class="frame" x="560" y="122" width="216" height="392" rx="12" stroke-dasharray="4 4"/>
-<text class="ts plabel" x="668" y="496" text-anchor="middle" dominant-baseline="central">One service per app</text>
+<rect class="frame" x="560" y="122" width="216" height="480" rx="12" stroke-dasharray="4 4"/>
+<text class="ts plabel" x="668" y="584" text-anchor="middle" dominant-baseline="central">One service per app</text>
 <g class="teal">
 <rect x="572" y="136" width="192" height="72" rx="8" stroke-width="0.5"/>
 <text class="th" x="668" y="162" text-anchor="middle" dominant-baseline="central">housewives-taglines</text>
@@ -120,19 +122,25 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="th" x="668" y="426" text-anchor="middle" dominant-baseline="central">Hit counter</text>
 <text class="ts" x="668" y="446" text-anchor="middle" dominant-baseline="central">Counts portal visitors</text>
 </g>
+<g class="teal">
+<rect x="572" y="488" width="192" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="668" y="514" text-anchor="middle" dominant-baseline="central">partyrock</text>
+<text class="ts" x="668" y="534" text-anchor="middle" dominant-baseline="central">Party votes on albums</text>
+</g>
 <line class="arr" x1="526" y1="172" x2="569" y2="172" marker-end="url(#arrow)"/>
 <line class="arr" x1="526" y1="260" x2="569" y2="260" marker-end="url(#arrow)"/>
 <line class="arr" x1="526" y1="348" x2="569" y2="348" marker-end="url(#arrow)"/>
 <line class="arr" x1="526" y1="436" x2="569" y2="436" marker-end="url(#arrow)"/>
+<line class="arr" x1="526" y1="524" x2="569" y2="524" marker-end="url(#arrow)"/>
 
 <g class="teal">
-<rect x="320" y="538" width="216" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="428" y="556" text-anchor="middle" dominant-baseline="central">Deploys over SSH</text>
-<text class="ts" x="428" y="576" text-anchor="middle" dominant-baseline="central">Copies new code to the server</text>
+<rect x="320" y="626" width="216" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="428" y="644" text-anchor="middle" dominant-baseline="central">Deploys over SSH</text>
+<text class="ts" x="428" y="664" text-anchor="middle" dominant-baseline="central">Copies new code to the server</text>
 </g>
-<line class="arr" x1="278" y1="566" x2="317" y2="566" marker-end="url(#arrow)"/>
-<path class="arr" d="M538 566 L668 566 L668 517" marker-end="url(#arrow)"/>
-<text class="ts plabel" x="676" y="545" dominant-baseline="central">Restarts the app</text>
+<line class="arr" x1="278" y1="654" x2="317" y2="654" marker-end="url(#arrow)"/>
+<path class="arr" d="M538 654 L668 654 L668 605" marker-end="url(#arrow)"/>
+<text class="ts plabel" x="676" y="633" dominant-baseline="central">Restarts the app</text>
 
 <g class="gray">
 <rect x="812" y="136" width="128" height="72" rx="8" stroke-width="0.5"/>
@@ -154,12 +162,12 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <line class="arr" x1="766" y1="235" x2="809" y2="235" marker-end="url(#arrow)"/>
 <line class="arr dash" x1="766" y1="285" x2="809" y2="285" marker-end="url(#arrow)"/>
 
-<rect class="gray" x="200" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
-<text class="ts label" x="222" y="658" dominant-baseline="central">Outside the server</text>
-<rect class="teal" x="360" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
-<text class="ts label" x="382" y="658" dominant-baseline="central">Runs on the server</text>
-<rect class="coral" x="520" y="651" width="14" height="14" rx="3" stroke-width="0.5"/>
-<text class="ts label" x="542" y="658" dominant-baseline="central">No firewall rule</text>
-<rect class="frame" x="660" y="651" width="14" height="14" rx="3" stroke-dasharray="3 2" style="stroke-width:1"/>
-<text class="ts label" x="682" y="658" dominant-baseline="central">Optional</text>
+<rect class="gray" x="200" y="739" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="222" y="746" dominant-baseline="central">Outside the server</text>
+<rect class="teal" x="360" y="739" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="382" y="746" dominant-baseline="central">Runs on the server</text>
+<rect class="coral" x="520" y="739" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts label" x="542" y="746" dominant-baseline="central">No firewall rule</text>
+<rect class="frame" x="660" y="739" width="14" height="14" rx="3" stroke-dasharray="3 2" style="stroke-width:1"/>
+<text class="ts label" x="682" y="746" dominant-baseline="central">Optional</text>
 </svg>
