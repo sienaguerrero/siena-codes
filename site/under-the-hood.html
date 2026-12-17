@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Under the Hood · siena.codes</title>
-<meta name="description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and four apps.">
+<meta name="description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and five apps.">
 <meta property="og:title" content="Under the Hood · siena.codes">
-<meta property="og:description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and four apps.">
+<meta property="og:description" content="How the siena.codes apps are served: one small server, a firewall, Caddy, and five apps.">
 <meta property="og:url" content="https://siena.codes/under-the-hood.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://siena.codes/img/share-card.png">
@@ -50,11 +50,11 @@
         </div>
       </div>
       <div class="y2k-window-body">
-        <p>Most of siena.codes is plain pages on GitHub Pages. BUT, four features require a real server: the taglines API, Groover, the Spanish dictionary, and the hit counter on the portal. So, they all share one small server named bondi.</p>
+        <p>Most of siena.codes is plain pages on GitHub Pages. BUT, five features require a real server: the taglines API, Groover, the Spanish dictionary, the hit counter on the portal, and partyrock, where party guests vote on the next album. So, they all share one small server named bondi.</p>
         <div class="hood-scroll" tabindex="0" role="region" aria-label="Server diagram">
           <picture>
-            <source media="(max-width: 560px)" srcset="img/server-diagram-mobile.svg" width="400" height="830">
-            <img class="hood-diagram" src="img/server-diagram.svg" width="960" height="684" alt="A diagram. Visitors look up a hostname at DNS, then reach one small shared server through a firewall that opens ports 443, 80 and 22 and closes the rest. On the server, Caddy routes four hostnames, api.notafriendof.siena.codes, groover.siena.codes, palabra.siena.codes and counter.siena.codes, to four apps: housewives-taglines, Groover, diccionario and the hit counter. GitHub Actions deploys over SSH and restarts the app. Taglines redirects to GitHub Pages, and Groover calls LRCLIB and, optionally, Spotify.">
+            <source media="(max-width: 560px)" srcset="img/server-diagram-mobile.svg" width="400" height="894">
+            <img class="hood-diagram" src="img/server-diagram.svg" width="960" height="772" alt="A diagram. Visitors look up a hostname at DNS, then reach one small shared server through a firewall that opens ports 443, 80 and 22 and closes the rest. On the server, Caddy routes five hostnames, api.notafriendof.siena.codes, groover.siena.codes, palabra.siena.codes, counter.siena.codes and partyrock.siena.codes, to five apps: housewives-taglines, Groover, diccionario, the hit counter and partyrock. GitHub Actions deploys over SSH and restarts the app. Taglines redirects to GitHub Pages, and Groover calls LRCLIB and, optionally, Spotify.">
           </picture>
         </div>
         <ol>
@@ -68,7 +68,7 @@
       </div>
       <div class="y2k-statusbar">
         <span class="y2k-statusbar-pane">Done</span>
-        <span class="y2k-statusbar-pane">4 apps, 1 server</span>
+        <span class="y2k-statusbar-pane">5 apps, 1 server</span>
         <span class="y2k-statusbar-grip" aria-hidden="true"></span>
       </div>
     </section>
