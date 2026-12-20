@@ -5,6 +5,7 @@ wirePager();
 wireRing();
 filter();
 wireCursor();
+wireComic();
 countVisit();
 greetConsole();
 tickClock();

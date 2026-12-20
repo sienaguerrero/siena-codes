@@ -1,0 +1,20 @@
+html.comic-sans, html.comic-sans * {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive !important;
+}
+.hail {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 100;
+  margin: 0;
+  padding: 6px 16px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--ink);
+  background: var(--hot);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translateX(-50%) rotate(-3deg);
+  pointer-events: none;
+}
