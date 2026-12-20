@@ -1,0 +1,8 @@
+.glossary-jump { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.glossary dl { margin: 0 0 10px; }
+.glossary dt { margin-top: 12px; font-weight: bold; color: var(--deep); scroll-margin-top: 10px; }
+.glossary dt:first-child { margin-top: 0; }
+.glossary dt .small { font-weight: normal; }
+.glossary dd { margin: 2px 0 0 18px; }
+.glossary dt:target { background: var(--foam); }
+code { font-family: var(--y2k-font-mono); background: var(--foam); padding: 0 3px; }
