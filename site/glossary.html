@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · siena.codes</title>
+<meta name="description" content="Plain-English meanings for the words and acronyms that come up on siena.codes.">
+<meta property="og:title" content="Glossary · siena.codes">
+<meta property="og:description" content="Plain-English meanings for the words and acronyms that come up on siena.codes.">
+<meta property="og:url" content="https://siena.codes/glossary.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siena.codes/img/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The siena.codes wordmark on a starry blue sky, with the tagline: your portal to the siena.codes web">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://siena.codes/glossary.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="y2k.css">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/glossary.css">
+<script src="y2k.js" defer></script>
+</head>
+<body class="y2k-sky">
+<a class="y2k-skip" href="#words">Skip to the glossary</a>
+
+<div class="page">
+  <header class="y2k-masthead">
+    <div class="y2k-logo-row">
+      <p class="y2k-wordmark"><a href="/"><span class="y2k-spark" aria-hidden="true"></span>siena<span class="y2k-wordmark-dot">.</span>codes<span class="y2k-spark y2k-spark-2" aria-hidden="true"></span></a></p>
+      <span class="y2k-blinkie" role="img" aria-label="words"><i>w</i><i>o</i><i>r</i><i>d</i><i>s</i></span>
+      <p class="y2k-tagline">what that <b>word</b> means</p>
+    </div>
+
+    <nav class="y2k-tabs" aria-label="Portal">
+      <a href="/" class="y2k-tab">Portal</a>
+      <a href="html-for-newbies.html" class="y2k-tab">HTML for Newbies</a>
+      <a href="svg-anatomy.html" class="y2k-tab">SVG Anatomy</a>
+      <a href="under-the-hood.html" class="y2k-tab">Under the Hood</a>
+      <a href="glossary.html" class="y2k-tab" aria-current="page">Glossary</a>
+      <a href="https://sienaguerrero.com" class="y2k-tab">sienaguerrero.com</a>
+    </nav>
+  </header>
+
+  <main class="glossary" id="words">
+    <section class="y2k-window" aria-labelledby="glossary-h">
+      <div class="y2k-titlebar">
+        <h1 class="y2k-titlebar-title" id="glossary-h">Glossary</h1>
+        <div class="y2k-winbtns">
+          <a class="y2k-winbtn" href="/" aria-label="Back to the portal">&times;</a>
+        </div>
+      </div>
+      <div class="y2k-window-body">
+        <p>Words and acronyms that come up on siena.codes, in plain English.</p>
+
+        <ul class="glossary-jump" aria-label="Jump to a letter">
+          <li><a href="#abi">A</a></li>
+          <li><a href="#binutils">B</a></li>
+          <li><a href="#cross-compiler">C</a></li>
+          <li><a href="#dll">D</a></li>
+          <li><a href="#entropy">E</a></li>
+          <li><a href="#forwarder">F</a></li>
+          <li><a href="#gcc">G</a></li>
+          <li><a href="#hash">H</a></li>
+          <li><a href="#import-library">I</a></li>
+          <li><a href="#linker">L</a></li>
+          <li><a href="#machine-code">M</a></li>
+          <li><a href="#pe">P</a></li>
+          <li><a href="#safedisc">S</a></li>
+          <li><a href="#text-section">T</a></li>
+          <li><a href="#ucrt">U</a></li>
+          <li><a href="#wine">W</a></li>
+          <li><a href="#x86">X</a></li>
+        </ul>
+
+        <dl>
+          <dt id="abi">ABI <span class="small">(application binary interface)</span></dt>
+          <dd>The rules compiled code follows to call functions and lay out data in memory, so pieces built separately can work together.</dd>
+
+          <dt id="binutils">binutils</dt>
+          <dd>GNU's tools for working with compiled files: the assembler, the <a href="#linker">linker</a>, and helpers like <code>objdump</code> and <code>nm</code> that show what is inside one.</dd>
+
+          <dt id="bottle">bottle</dt>
+          <dd>Two meanings. In CrossOver, a bottle is a self-contained Windows setup on a Mac, with its own C: drive and its own installed programs. In Homebrew, a bottle is a prebuilt package, so your Mac downloads a finished program instead of compiling it.</dd>
+
+          <dt id="cross-compiler">cross compiler</dt>
+          <dd>A compiler that runs on one kind of computer and builds programs for another, like a Mac building a Windows program.</dd>
+
+          <dt id="crossover">CrossOver</dt>
+          <dd>A paid app from CodeWeavers that runs Windows programs on a Mac, built on <a href="#wine">Wine</a>.</dd>
+
+          <dt id="dll">DLL <span class="small">(dynamic-link library)</span></dt>
+          <dd>A file of Windows code that programs load while they run, so many programs can share it. It uses the same <a href="#pe">PE</a> format as an <a href="#exe">exe</a>.</dd>
+
+          <dt id="drm">DRM <span class="small">(digital rights management)</span></dt>
+          <dd>Copy protection: code that tries to stop a program or file from running or playing unless you own it.</dd>
+
+          <dt id="entropy">entropy</dt>
+          <dd>For a run of bytes, a measure of how evenly all 256 byte values are used, from 0 to 8 bits per byte. Encrypted or compressed data scores close to 8; ordinary machine code scores well below that.</dd>
+
+          <dt id="exe">exe</dt>
+          <dd>A Windows program file, named for its <code>.exe</code> extension.</dd>
+
+          <dt id="export-table">export table</dt>
+          <dd>The list inside a <a href="#dll">DLL</a> of the functions it offers to other programs, by name or number.</dd>
+
+          <dt id="forwarder">forwarder</dt>
+          <dd>An entry in an <a href="#export-table">export table</a> that says "this function really lives in that other DLL," so Windows looks it up there instead.</dd>
+
+          <dt id="gcc">GCC</dt>
+          <dd>The GNU Compiler Collection, a free compiler for C and other languages.</dd>
+
+          <dt id="gnu">GNU</dt>
+          <dd>A free software project that makes many of the standard tools programmers use, including <a href="#gcc">GCC</a> and <a href="#binutils">binutils</a>. The name stands for "GNU's Not Unix."</dd>
+
+          <dt id="hash">hash</dt>
+          <dd>A short fingerprint computed from a file or any other data. Change one byte and the hash comes out completely different, so matching hashes mean matching data. See <a href="#sha-256">SHA-256</a>.</dd>
+
+          <dt id="import-library">import library</dt>
+          <dd>A file a <a href="#linker">linker</a> reads to learn which <a href="#dll">DLL</a> each function lives in. It holds names, not the functions' code.</dd>
+
+          <dt id="import-table">import table</dt>
+          <dd>The list inside a program of the DLLs and functions it needs. Windows reads it when the program starts and fills in where each function is.</dd>
+
+          <dt id="inline-hook">inline hook</dt>
+          <dd>A way to change what a function does while a program runs: overwrite its first few instructions with a jump to new code. Also called a detour. See <a href="#trampoline">trampoline</a>.</dd>
+
+          <dt id="linker">linker</dt>
+          <dd>The tool that joins compiled pieces of a program into one finished file, like an <a href="#exe">exe</a> or a <a href="#dll">DLL</a>.</dd>
+
+          <dt id="machine-code">machine code</dt>
+          <dd>The bytes a CPU actually runs. Each kind of CPU, like <a href="#x86">x86</a> or ARM, has its own.</dd>
+
+          <dt id="mingw-w64">MinGW, mingw-w64</dt>
+          <dd>MinGW stands for "Minimalist GNU for Windows": <a href="#gcc">GCC</a> and <a href="#binutils">binutils</a> set up to build Windows programs. mingw-w64 is the version in wide use today. It can run on a Mac as a <a href="#cross-compiler">cross compiler</a>.</dd>
+
+          <dt id="mz">MZ</dt>
+          <dd>The first two bytes of every <a href="#exe">exe</a> and <a href="#dll">DLL</a>. They are the initials of Mark Zbikowski.</dd>
+
+          <dt id="pe">PE <span class="small">(Portable Executable)</span></dt>
+          <dd>Windows' file format for programs and libraries (<code>.exe</code> and <code>.dll</code>). It holds the <a href="#section">sections</a> of code and data, plus the <a href="#import-table">import</a> and <a href="#export-table">export</a> tables.</dd>
+
+          <dt id="proxy-dll">proxy DLL</dt>
+          <dd>A <a href="#dll">DLL</a> that stands in for a real one with the same name. It passes calls through to the real DLL and adds its own behavior, like loading mods.</dd>
+
+          <dt id="safedisc">SafeDisc</dt>
+          <dd>A <a href="#drm">DRM</a> system used on PC game discs. It encrypts the game's code on disk and only decrypts it after checking for the original disc.</dd>
+
+          <dt id="section">section</dt>
+          <dd>One block of a <a href="#pe">PE</a> file, such as its code, its read-only data, or its resources (like icons and version info).</dd>
+
+          <dt id="sha-256">SHA-256</dt>
+          <dd>A widely used <a href="#hash">hash</a> that produces 256 bits, usually written as 64 hex characters.</dd>
+
+          <dt id="text-section">.text</dt>
+          <dd>The usual name for the <a href="#section">section</a> that holds a program's <a href="#machine-code">machine code</a>.</dd>
+
+          <dt id="trampoline">trampoline</dt>
+          <dd>A small piece of code made when an <a href="#inline-hook">inline hook</a> goes in. It runs the instructions the hook overwrote, then jumps back into the original function, so the new code can still call the old behavior.</dd>
+
+          <dt id="ucrt">UCRT <span class="small">(Universal C Runtime)</span></dt>
+          <dd>The library of standard C functions, like <code>printf</code>, that Windows 10 and later include for programs to share.</dd>
+
+          <dt id="wine">Wine</dt>
+          <dd>Free software that runs Windows programs on Linux and Macs by rewriting the Windows parts they call. The name stands for "Wine Is Not an Emulator."</dd>
+
+          <dt id="x86">x86, i686</dt>
+          <dd>The family of Intel and AMD CPUs most PCs have used, and their <a href="#machine-code">machine code</a>. i686 is a common name for 32-bit x86.</dd>
+        </dl>
+      </div>
+      <div class="y2k-statusbar">
+        <span class="y2k-statusbar-pane">Done</span>
+        <span class="y2k-statusbar-pane">31 words</span>
+        <span class="y2k-statusbar-grip" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="small center">Back to the <a href="/">siena.codes portal!!</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

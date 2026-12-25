@@ -39,6 +39,7 @@ The Pages workflow reads siena-dollz with a read-only deploy key, stored as the 
 - `site/css/lesson.css`: what both lesson pages share. `html-for-newbies.css` and `svg-anatomy.css` hold each lesson's own demos. The badges lesson keeps its own `.b88` CSS so view-source matches the code it teaches. The portal's badges are `y2k-b88` from y2k-ui.
 - `site/js/portal/`: the home page scripts, loaded in order at the bottom of `site/index.html`. They share one global scope, so a file can use anything from a file listed above it. `sites.js` is the site list, `directory.js` draws it five at a time, with its channels, search and Back and Next buttons, `helpers.js` has the shortcuts they share, and `start.js` runs everything. `ring.js`, `clock.js`, `counter.js`, `cursor.js` and `console.js` each do what they say.
 - `site/under-the-hood.html`: the server diagram page, with its layout in `site/css/under-the-hood.css`. `site/img/server-diagram.svg` and `server-diagram-mobile.svg`, the tall one phones get, are copies of the public bondi diagrams from the infra repo with their dark mode colors removed, because this page is always light. Redraw it there, then copy it here. Never copy the full diagram.
+- `site/glossary.html`: the Glossary page, with its layout in `site/css/glossary.css`. Add a word as a `dt` and `dd` pair in A to Z order, add its letter to the jump links if it is new, and update the word count in the status bar.
 - `site/js/guestbook.js`: the guestbook page.
 - `site/js/svg-anatomy.js`: the SVG Anatomy lesson.
 
